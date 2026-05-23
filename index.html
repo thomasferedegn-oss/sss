@@ -1,0 +1,2009 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grade 7 General Science Interactive Quiz Portal</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome for beautiful icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Noto+Sans+Ethiopic:wght@300;400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Plus Jakarta Sans', 'Noto Sans Ethiopic', sans-serif;
+        }
+
+        /* Glassmorphism custom classes */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-indigo-50 via-slate-50 to-blue-100 min-h-screen flex flex-col justify-between">
+
+    <!-- Top Navigation Header -->
+    <header class="bg-white/80 backdrop-blur-md border-b border-slate-100 sticky top-0 z-40 shadow-sm transition-all">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-3">
+                <div class="bg-indigo-600 p-2.5 rounded-xl text-white shadow-md shadow-indigo-200">
+                    <i class="fa-solid fa-atom text-xl animate-spin-slow"></i>
+                </div>
+                <div>
+                    <h1 class="text-lg font-bold text-slate-800 leading-tight">Grade 7 General Science</h1>
+                    <p class="text-xs text-indigo-600 font-semibold tracking-wider uppercase">Comprehensive Unit Quiz</p>
+                </div>
+            </div>
+            <div class="flex items-center space-x-4">
+                <button id="speakerSettingsBtn" class="p-2 text-slate-500 hover:text-indigo-600 hover:bg-slate-100 rounded-lg transition" title="Narrator Settings">
+                    <i id="narratorIcon" class="fa-solid fa-volume-high text-lg"></i>
+                </button>
+                <div class="hidden sm:flex flex-col items-end">
+                    <span id="userBadgeName" class="text-sm font-semibold text-slate-700">Guest Student</span>
+                    <span id="userBadgeId" class="text-xs text-slate-400">ID: N/A</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Workspace Container -->
+    <main class="max-w-4xl w-full mx-auto px-4 sm:px-6 py-6 flex-grow flex flex-col justify-center">
+        
+        <!-- Welcome / Registration Panel -->
+        <div id="registrationPanel" class="glass-panel p-8 sm:p-10 rounded-2xl shadow-xl border border-slate-100 w-full transition duration-300">
+            <div class="text-center max-w-xl mx-auto mb-8">
+                <span class="px-4 py-1.5 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-100 inline-block mb-3">
+                    🚀 Welcome to the Science Portal
+                </span>
+                <h2 class="text-3xl font-extrabold text-slate-800 tracking-tight">Grade 7 Science Assessment</h2>
+                <p class="text-slate-500 mt-2 text-sm sm:text-base">
+                    This interactive quiz contains all 114 questions across all units. Please fill in your student information to unlock your dynamic test paper.
+                </p>
+            </div>
+
+            <form id="studentRegistrationForm" class="space-y-6 max-w-md mx-auto">
+                <div class="space-y-2">
+                    <label class="block text-sm font-semibold text-slate-700">Full Name <span class="text-rose-500">*</span></label>
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
+                            <i class="fa-solid fa-user"></i>
+                        </span>
+                        <input type="text" id="studentName" required 
+                            class="w-full pl-10 pr-4 py-3 bg-slate-50/50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 outline-none transition" 
+                            placeholder="Enter your first & last name">
+                    </div>
+                </div>
+
+                <div class="space-y-2">
+                    <label class="block text-sm font-semibold text-slate-700">Student ID Number <span class="text-rose-500">*</span></label>
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
+                            <i class="fa-solid fa-id-card"></i>
+                        </span>
+                        <input type="text" id="studentId" required 
+                            class="w-full pl-10 pr-4 py-3 bg-slate-50/50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 outline-none transition" 
+                            placeholder="e.g. G7-9842">
+                    </div>
+                </div>
+
+                <div class="pt-2">
+                    <button type="submit" 
+                        class="w-full bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-700 hover:to-blue-700 text-white font-bold py-3.5 px-6 rounded-xl shadow-lg shadow-indigo-100 transition duration-150 flex items-center justify-center space-x-2">
+                        <span>Initialize Quiz</span>
+                        <i class="fa-solid fa-circle-play"></i>
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Quiz Gameplay Panel -->
+        <div id="quizPanel" class="hidden glass-panel p-6 sm:p-8 rounded-2xl shadow-xl border border-slate-100 w-full transition duration-300">
+            
+            <!-- Question Status Bar -->
+            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center pb-4 mb-6 border-b border-slate-100 gap-3">
+                <div class="flex items-center space-x-3">
+                    <span id="unitBadge" class="bg-indigo-50 text-indigo-700 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wide border border-indigo-100">
+                        Unit 1
+                    </span>
+                    <span class="text-sm font-semibold text-slate-400">
+                        Question <span id="currentQuestionNum" class="text-slate-800 font-bold">1</span> of 114
+                    </span>
+                </div>
+                <!-- Time & Utilities -->
+                <div class="flex items-center space-x-2 w-full sm:w-auto justify-between sm:justify-end">
+                    <button id="ttsSpeakBtn" class="flex items-center space-x-1.5 bg-slate-100 hover:bg-slate-200 active:bg-slate-300 text-slate-700 text-xs font-medium py-1.5 px-3 rounded-lg transition" title="Read Question">
+                        <i class="fa-solid fa-volume-high"></i>
+                        <span>Read Question</span>
+                    </button>
+                    <div class="text-sm font-bold text-slate-700 flex items-center space-x-1.5 bg-slate-100 px-3 py-1.5 rounded-lg">
+                        <i class="fa-regular fa-clock text-slate-500"></i>
+                        <span id="quizTimer">00:00:00</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Visual Progress Bar -->
+            <div class="w-full bg-slate-100 h-2 rounded-full mb-6 overflow-hidden">
+                <div id="progressBar" class="bg-gradient-to-r from-indigo-500 to-blue-500 h-full w-0 transition-all duration-300"></div>
+            </div>
+
+            <!-- Question and Options Block -->
+            <div class="space-y-6">
+                <!-- Question Title -->
+                <div class="bg-indigo-50/30 p-4 rounded-xl border border-indigo-500/10">
+                    <p id="questionText" class="text-base sm:text-lg font-bold text-slate-800 leading-relaxed">
+                        Loading question...
+                    </p>
+                </div>
+
+                <!-- Multiple Choice Options -->
+                <div id="optionsContainer" class="grid grid-cols-1 gap-3.5">
+                    <!-- Dynamic Options Inserted Here -->
+                </div>
+
+                <!-- Explanatory Feedback Portal -->
+                <div id="explanationBox" class="hidden p-5 rounded-xl border transition-all duration-300">
+                    <div class="flex items-start space-x-3">
+                        <div id="feedbackIconWrapper" class="p-2 rounded-lg text-white shrink-0 mt-0.5">
+                            <!-- Icon dynamically populated -->
+                        </div>
+                        <div class="space-y-3 flex-1">
+                            <h4 id="feedbackTitle" class="text-sm font-bold"></h4>
+                            <div class="space-y-2 text-sm leading-relaxed">
+                                <div class="bg-white/60 p-3 rounded-lg border border-slate-100">
+                                    <span class="text-xs font-semibold text-indigo-700 uppercase tracking-wider block mb-1">English Explanation:</span>
+                                    <p id="explanationEn" class="text-slate-700 font-medium"></p>
+                                </div>
+                                <div class="bg-white/60 p-3 rounded-lg border border-slate-100">
+                                    <span class="text-xs font-semibold text-emerald-700 uppercase tracking-wider block mb-1">የአማርኛ ማብራሪያ (Amharic Explanation):</span>
+                                    <p id="explanationAm" class="text-slate-700 font-medium"></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Control Actions Bar -->
+            <div class="flex flex-wrap items-center justify-between pt-6 mt-8 border-t border-slate-100 gap-3">
+                <button id="prevBtn" disabled class="flex items-center space-x-2 bg-slate-100 hover:bg-slate-200 disabled:opacity-50 disabled:cursor-not-allowed text-slate-700 font-semibold py-2.5 px-5 rounded-xl transition">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    <span>Back</span>
+                </button>
+                <div class="flex items-center space-x-2">
+                    <button id="skipBtn" class="bg-slate-100 hover:bg-slate-200 text-slate-600 font-semibold py-2.5 px-5 rounded-xl transition">
+                        Skip
+                    </button>
+                    <button id="nextBtn" class="flex items-center space-x-2 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-2.5 px-5 rounded-xl transition">
+                        <span>Next</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Comprehensive Dashboard & Performance Report -->
+        <div id="dashboardPanel" class="hidden glass-panel p-8 sm:p-10 rounded-2xl shadow-xl border border-slate-100 w-full transition duration-300">
+            <div class="text-center pb-6 border-b border-slate-100 mb-8">
+                <div class="inline-flex p-3 bg-emerald-50 text-emerald-600 rounded-full mb-3">
+                    <i class="fa-solid fa-trophy text-3xl"></i>
+                </div>
+                <h2 class="text-3xl font-extrabold text-slate-800">Performance Dashboard</h2>
+                <p class="text-slate-500 text-sm mt-1">Quiz finalized and analyzed. Great job completing the challenge!</p>
+            </div>
+
+            <!-- Quick stats cards -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+                <div class="bg-slate-50 p-4 rounded-xl border border-slate-100 text-center">
+                    <span class="text-xs font-semibold text-slate-400 uppercase tracking-wide">Final Score</span>
+                    <p class="text-2xl font-black text-indigo-600 mt-1"><span id="metricScore">0</span>/114</p>
+                </div>
+                <div class="bg-slate-50 p-4 rounded-xl border border-slate-100 text-center">
+                    <span class="text-xs font-semibold text-slate-400 uppercase tracking-wide">Accuracy</span>
+                    <p class="text-2xl font-black text-slate-800 mt-1" id="metricAccuracy">0%</p>
+                </div>
+                <div class="bg-slate-50 p-4 rounded-xl border border-slate-100 text-center">
+                    <span class="text-xs font-semibold text-slate-400 uppercase tracking-wide">Time Taken</span>
+                    <p class="text-2xl font-black text-slate-800 mt-1" id="metricTime">00:00</p>
+                </div>
+                <div class="bg-slate-50 p-4 rounded-xl border border-slate-100 text-center">
+                    <span class="text-xs font-semibold text-slate-400 uppercase tracking-wide">Unanswered</span>
+                    <p class="text-2xl font-black text-amber-600 mt-1" id="metricSkipped">0</p>
+                </div>
+            </div>
+
+            <!-- Action Panels: Submit to Teacher, Print, Restart -->
+            <div class="bg-indigo-50/50 border border-indigo-100 rounded-2xl p-6 mb-8 text-center sm:text-left sm:flex sm:items-center sm:justify-between gap-4">
+                <div class="space-y-1 mb-4 sm:mb-0">
+                    <h3 class="font-bold text-slate-800 text-lg">Send Score to Teacher</h3>
+                    <p class="text-sm text-slate-600">Instantly generate and email your test results packet to <span class="font-semibold text-indigo-600">mesayferedegn2@gmail.com</span>.</p>
+                </div>
+                <button id="sendEmailBtn" class="w-full sm:w-auto shrink-0 bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-xl shadow-lg shadow-indigo-200 transition duration-150 flex items-center justify-center space-x-2">
+                    <i class="fa-solid fa-paper-plane"></i>
+                    <span>Email Results</span>
+                </button>
+            </div>
+
+            <!-- Historic Performance Log (Local storage list for Teachers) -->
+            <div class="space-y-4">
+                <h3 class="text-lg font-bold text-slate-800 flex items-center space-x-2">
+                    <i class="fa-solid fa-clock-rotate-left text-indigo-500"></i>
+                    <span>Local Session Log (All Submissions on this Device)</span>
+                </h3>
+                <div class="bg-white rounded-xl border border-slate-100 overflow-hidden">
+                    <div class="overflow-x-auto">
+                        <table class="min-w-full divide-y divide-slate-100 text-left">
+                            <thead class="bg-slate-50 text-xs font-semibold text-slate-500 uppercase tracking-wider">
+                                <tr>
+                                    <th class="px-6 py-3">Student Name</th>
+                                    <th class="px-6 py-3">ID Number</th>
+                                    <th class="px-6 py-3">Score</th>
+                                    <th class="px-6 py-3">Accuracy</th>
+                                    <th class="px-6 py-3">Timestamp</th>
+                                </tr>
+                            </thead>
+                            <tbody id="sessionLogsBody" class="divide-y divide-slate-100 text-sm text-slate-600">
+                                <!-- Historic logs go here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-8 flex justify-center space-x-4">
+                <button id="restartQuizBtn" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold py-3 px-6 rounded-xl transition">
+                    Restart Quiz
+                </button>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer Information -->
+    <footer class="bg-white border-t border-slate-100 py-4 text-center text-xs text-slate-400">
+        <div class="max-w-7xl mx-auto px-4">
+            <p>© 2026 Grade 7 General Science Portal. Built for excellence in active classroom learning and real-time validation.</p>
+        </div>
+    </footer>
+
+    <!-- Audio Settings Modal -->
+    <div id="audioModal" class="hidden fixed inset-0 bg-slate-900/40 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-white w-full max-w-sm rounded-2xl shadow-2xl p-6 border border-slate-100 space-y-4">
+            <div class="flex justify-between items-center">
+                <h3 class="font-bold text-slate-800 flex items-center space-x-2">
+                    <i class="fa-solid fa-sliders text-indigo-600"></i>
+                    <span>Narrator Settings</span>
+                </h3>
+                <button id="closeAudioModalBtn" class="text-slate-400 hover:text-slate-600">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            
+            <div class="space-y-3">
+                <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wide">British Voice Target Selection</label>
+                <select id="voiceSelector" class="w-full bg-slate-50 border border-slate-200 rounded-lg p-2 text-sm text-slate-700 outline-none focus:border-indigo-500">
+                    <!-- Loaded dynamically via JS Web Speech voices -->
+                </select>
+            </div>
+
+            <div class="space-y-3">
+                <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wide">Speech Speed Rate</label>
+                <input type="range" id="speechRate" min="0.5" max="1.5" step="0.1" value="1.0" class="w-full accent-indigo-600">
+                <div class="flex justify-between text-xs text-slate-400">
+                    <span>Slower</span>
+                    <span>Standard</span>
+                    <span>Faster</span>
+                </div>
+            </div>
+
+            <button id="testAudioBtn" class="w-full py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg font-semibold text-sm transition">
+                Test Accent Voice
+            </button>
+        </div>
+    </div>
+
+    <!-- Main Core JavaScript Program containing all 114 Questions & Explanations -->
+    <script>
+        // Data containing all 114 items
+        const questionBank = [
+            // UNIT 1: BASIC CONCEPTS OF SCIENCE (Items 1-14)
+            {
+                unit: "Unit 1",
+                num: 1,
+                q: "The Latin origin of the word 'Science' is Scientia, which literally means:",
+                options: ["Experiment", "Investigation", "Knowledge", "Hypothesis"],
+                ans: "C",
+                en: "The word 'Science' is derived from the Latin term 'Scientia', which directly translates to 'Knowledge'.",
+                am: "ሳይንስ (Science) የሚለው ቃል የመጣው 'Scientia' ከተባለው የላቲን ቃል ሲሆን ቀጥተኛ ትርጉሙም 'ዕውቀት' (Knowledge) ማለት ነው።"
+            },
+            {
+                unit: "Unit 1",
+                num: 2,
+                q: "Which of the following is a primary feature distinguishing conventional science from indigenous science?",
+                options: [
+                    "Conventional science is purely theoretical and has no practical applications.",
+                    "Conventional science relies on formal scientific methods and universally established laws.",
+                    "Conventional science is transferred exclusively through oral traditions.",
+                    "Conventional science rejects empirical evidence."
+                ],
+                ans: "B",
+                en: "Conventional science is characterized by its rigorous adherence to formal scientific methodology, peer evaluation, and universally validated natural laws.",
+                am: "መደበኛው ሳይንስ (Conventional science) መደበኛ ሳይንሳዊ ዘዴዎችን እና በአለም አቀፍ ደረጃ የተረጋገጡ የተፈጥሮ ህጎችን በመጠቀም የሚሰራ መሆኑ ከሀገር በቀል እውቀት የተለየ ያደርገዋል።"
+            },
+            {
+                unit: "Unit 1",
+                num: 3,
+                q: "A community uses the crushed leaves of Ocimum lamiifolium (Damakese) to cure a fever. This practice is best categorized under:",
+                options: ["Modern Physics", "Indigenous Science", "Conventional Chemistry", "Theoretical Biology"],
+                ans: "B",
+                en: "Traditional usages of therapeutic herbs such as Damakese represent indigenous science, passed down orally across generations.",
+                am: "እንደ ድንገተኛ ትኩሳትን ለማከም የደማከሴ ቅጠልን ጨፍልቆ መጠቀምን የመሰሉ ባህላዊ መድኃኒቶች አጠቃቀም በሀገር በቀል ሳይንስ (Indigenous Science) ስር ይመደባል።"
+            },
+            {
+                unit: "Unit 1",
+                num: 4,
+                q: "Which interdisciplinary branch of natural science focuses specifically on studying the chemical reactions that take place inside living organisms?",
+                options: ["Physical Chemistry", "Biophysics", "Geophysics", "Biochemistry"],
+                ans: "D",
+                en: "Biochemistry is the intersection of biology and chemistry, focusing entirely on molecular activities and reactions inside biological systems.",
+                am: "ባዮኬሚስትሪ (Biochemistry) በሕይወት ባላቸው ፍጥረታት ውስጥ የሚከናወኑትን ኬሚካላዊ ግብረመልሶች በዝርዝር የሚያጠና የሳይንስ ዘርፍ ነው።"
+            },
+            {
+                unit: "Unit 1",
+                num: 5,
+                q: "Science and technology are highly interconnected. Which statement accurately captures their fundamental differences?",
+                options: [
+                    "Science develops human-made products, while technology focuses solely on pure knowledge.",
+                    "Science generates knowledge for its own sake, whereas technology develops solutions to real-world problems.",
+                    "Science is driven by commercial demand, while technology is driven by curiosity.",
+                    "There is no distinction between the two fields."
+                ],
+                ans: "B",
+                en: "Science aims to understand and discover basic natural phenomena (pure knowledge), whereas technology builds tools and crafts practical solutions (applied solutions).",
+                am: "ሳይንስ ስለ ተፈጥሮ መሰረታዊ ዕውቀትን ለማግኘት ጥረት የሚያደርግ ሲሆን፤ ቴክኖሎጂ ደግሞ ለተግባራዊ ችግሮች መፍትሄዎችን እና መሳሪያዎችን ያዘጋጃል።"
+            },
+            {
+                unit: "Unit 1",
+                num: 6,
+                q: "Dr. Aklilu Lemma is globally acclaimed for his significant scientific contribution in:",
+                options: [
+                    "Breeding drought-resistant commercial sorghum varieties.",
+                    "Designing aerospace systems for international space programs.",
+                    "Discovering a low-cost, plant-based preventive treatment for Bilharzia (Schistosomiasis).",
+                    "Formulating the fundamental laws of motion."
+                ],
+                ans: "C",
+                en: "Dr. Aklilu Lemma discovered that the endod (soapberry) plant acts as a highly potent and economical molluscicide to prevent the spread of Bilharzia.",
+                am: "ዶክተር አክሊሉ ለማ የዕንዶድ ፍሬ የቢልሃርዝያ በሽታን የሚያስተላልፉ ቀንድ አውጣዎችን ማጥፊያ መሆኑን በመፈለሰፋቸው በዓለም አቀፍ ደረጃ ከፍተኛ እውቅና አግኝተዋል።"
+            },
+            {
+                unit: "Unit 1",
+                num: 7,
+                q: "In 2009, the Ethiopian scientist Professor Gebisa Ejeta won the prestigious World Food Prize for his breakthrough research in:",
+                options: [
+                    "Eradicating invasive pests using biological controls.",
+                    "Developing high-yielding, striga-resistant commercial hybrid strains of sorghum.",
+                    "Classifying the unique afro-alpine ecosystems of Ethiopia.",
+                    "Introducing synthetic chemistry to local manufacturing plants."
+                ],
+                ans: "B",
+                en: "Professor Gebisa Ejeta earned the World Food Prize in 2009 for developing high-yielding sorghum hybrids resistant to both drought and the parasitic Striga weed.",
+                am: "ፕሮፌሰር ገቢሳ እጄታ በ2009 እ.ኤ.አ የአለም የምግብ ሽልማትን ያሸነፉት፤ ድርቅንና 'ስትሪጋ' የተባለውን ተምች መቋቋም የሚችል ምርታማ የማሽላ ዝርያ በመስራታቸው ነው።"
+            },
+            {
+                unit: "Unit 1",
+                num: 8,
+                q: "When performing an experiment in the school laboratory, which of the following actions constitutes an ethical and safe practice?",
+                options: [
+                    "Smelling a volatile gas by placing the nose directly over the test tube opening.",
+                    "Pouring water directly into concentrated sulfuric acid to dilute it.",
+                    "Checking and strictly adhering to chemical hazard labels before use.",
+                    "Utilizing laboratory beakers to drink water when thirsty."
+                ],
+                ans: "C",
+                en: "Safe laboratory practice requires reviewing hazard warning labels. Diluting acid should always be done by adding acid slowly to water, never water to acid.",
+                am: "በቤተ-ሙከራ ውስጥ ደህንነትን ለመጠበቅ ሁልጊዜም ከመጠቀምዎ በፊት በኬሚካል ጠርሙሶች ላይ ያሉትን የአደጋ ማስጠንቀቂያ ምልክቶች በጥንቃቄ መፈተሽ ያስፈልጋል።"
+            },
+            {
+                unit: "Unit 1",
+                num: 9,
+                q: "Which of the following pairs of laboratory equipment is correctly matched with its primary function?",
+                options: [
+                    "Triple-beam balance → Measuring exact fluid volumes",
+                    "Measuring cylinder → Approximate measurement of liquid volumes",
+                    "Test tube → Clamping large apparatus securely",
+                    "Bunsen burner → Measuring absolute thermodynamic temperature"
+                ],
+                ans: "B",
+                en: "Measuring cylinders are specifically designed to measure fluid volumes, while triple-beam balances measure mass.",
+                am: "የመለኪያ ሲሊንደር (Measuring cylinder) ፈሳሾችን በፈሳሽ መጠን ለመለካት የሚያገለግል ትክክለኛ መሣሪያ ነው።"
+            },
+            {
+                unit: "Unit 1",
+                num: 10,
+                q: "Imagine a scientist knowingly alters their experimental data to fit a predefined hypothesis. Which core ethical value of science have they directly violated?",
+                options: ["Competence", "Legality", "Honesty", "Non-Discrimination"],
+                ans: "C",
+                en: "Altering scientific data to fit a narrative directly violates intellectual honesty, which is the cornerstone of scientific integrity.",
+                am: "ውጤትን ሆን ብሎ ማጭበርበር ወይም መለወጥ የሳይንስ መሰረታዊ እሴት የሆነውን 'ታማኝነትን' (Honesty) በቀጥታ ይጥሳል።"
+            },
+            {
+                unit: "Unit 1",
+                num: 11,
+                q: "Which sequence lists the correct chronological components required in a standard, professional science laboratory report?",
+                options: [
+                    "Title, Procedure, Objective, Discussion, Conclusion",
+                    "Date, Title, Objective, Materials, Procedure, Observation, Conclusion",
+                    "Discussion, Title, Theory, Materials, Results, Date",
+                    "Objective, Conclusion, Theory, Procedure, Materials"
+                ],
+                ans: "B",
+                en: "A professional lab report follows a logical chronological structure: Date, Title, Objective, Materials, Procedure, Observation, and finally Conclusion.",
+                am: "ትክክለኛው የቤተ-ሙከራ ሪፖርት አቀራረብ ቅደም-ተከተል፡ ቀን፣ ርዕስ፣ ዓላማ፣ የሚያስፈልጉ ቁሳቁሶች፣ ቅደም-ተከተል፣ ክትትል/ምልከታ፣ እና በመጨረሻም ማጠቃለያ ነው።"
+            },
+            {
+                unit: "Unit 1",
+                num: 12,
+                q: "A technologist differs from a scientist because a technologist specifically focuses on:",
+                options: [
+                    "Formulating abstract equations without practical real-world values.",
+                    "Applying scientific and mathematical knowledge to design and manufacture productive tools.",
+                    "Investigating the natural system with no goal of modifying it.",
+                    "Studying human historical migration patterns across regions."
+                ],
+                ans: "B",
+                en: "Technologists apply scientific principles to practical system development, physical designs, and manufacturing useful tools.",
+                am: "ቴክኖሎጂስት በሳይንቲስቶች የተገኙትን ዕውቀቶች በመጠቀም ጠቃሚ መሣሪያዎችን እና መፍትሔዎችን በመንደፍና በማምረት ላይ ያተኩራል።"
+            },
+            {
+                unit: "Unit 1",
+                num: 13,
+                q: "Which of the following steps in the scientific method must a researcher perform immediately after making initial observations and identifying a specific research problem?",
+                options: [
+                    "Drawing a final structural conclusion",
+                    "Formulating a testable hypothesis",
+                    "Designing a complex laboratory experiment",
+                    "Publishing the final results in a scientific journal"
+                ],
+                ans: "B",
+                en: "Directly after identifying a scientific question, the researcher must construct a tentative, testable hypothesis.",
+                am: "በሳይንሳዊ ዘዴ ውስጥ አንድ ተመራማሪ ምልከታ አድርጎ ችግሩን ከለየ በኋላ ወዲያውኑ ሊያከናውነው የሚገባው ተግባር ሊፈተሽ የሚችል ግምታዊ መላምት (Hypothesis) መቅረጽ ነው።"
+            },
+            {
+                unit: "Unit 1",
+                num: 14,
+                q: "When a student accidentally spills a mild acidic solution on their bare hands during a laboratory session, what is the correct first-aid response?",
+                options: [
+                    "Wipe it off instantly with a dry piece of rough paper",
+                    "Flush the affected skin surface immediately with a large amount of clean, running water",
+                    "Apply a thick layer of petroleum jelly directly over the acid",
+                    "Wait for the laboratory instructor to finish the lecture before reacting"
+                ],
+                ans: "B",
+                en: "Spilling chemical acids requires immediate washing with copious amounts of running water to dilute and wash away the corrosive substance.",
+                am: "በቤተ-ሙከራ ውስጥ አሲድ በቆዳ ላይ ሲፈስ መደረግ ያለበት የመጀመሪያው እርዳታ የፈሰሰበትን ቦታ በፍጥነት በብዙ ንጹህና በሚፈስ ውሃ መታጠብ ነው።"
+            },
+
+            // UNIT 2: MATTER IN OUR SURROUNDING (Items 15-32)
+            {
+                unit: "Unit 2",
+                num: 15,
+                q: "According to the fundamental postulates of the particulate theory of matter, matter is composed of:",
+                options: [
+                    "A continuous, unbroken sheet of mass without internal gaps.",
+                    "Continuous fluid lines that lack individual discrete units.",
+                    "Tiny, distinct particles that are in a constant state of random motion.",
+                    "Static, indivisible cubes packed tightly with zero space between them."
+                ],
+                ans: "C",
+                en: "Particulate theory asserts that all matter consists of small particles in continuous, random kinetic motion.",
+                am: "የክፍልፋይ ቲዎሪ (Particulate theory) እንደሚያስረዳው ማንኛውም ቁስ የተሰራው ሁልጊዜም በእንቅስቃሴ ላይ ካሉ ጥቃቅን ቅንጣቶች ነው።"
+            },
+            {
+                unit: "Unit 2",
+                num: 16,
+                q: "An open bottle of perfume is placed in the corner of a closed classroom. Within minutes, students sitting at the back of the room smell it. This phenomenon is a direct result of:",
+                options: ["Sublimation", "Diffusion", "Deposition", "Condensation"],
+                ans: "B",
+                en: "Diffusion is the passive mixing of molecules due to random movement from high concentration areas to lower concentration areas.",
+                am: "የሽቶ መዓዛ በክፍሉ ውስጥ ተሰራጭቶ ከበስተጀርባ ላሉ ተማሪዎች መድረሱ በስርጭት (Diffusion) ሂደት አማካኝነት ነው።"
+            },
+            {
+                unit: "Unit 2",
+                num: 17,
+                q: "Why do solid materials possess a definite, rigid shape and a fixed volume?",
+                options: [
+                    "Their constituent particles can slide freely over one another.",
+                    "The attractive forces between particles are extremely weak.",
+                    "The constituent particles are held tightly in a fixed, highly orderly arrangement by strong attractive forces.",
+                    "Solids contain massive empty spaces between their individual particles."
+                ],
+                ans: "C",
+                en: "Solid state particles are locked in tightly arranged lattice networks held by powerful intermolecular bonds, offering high rigidity.",
+                am: "ጠንካራ ቁሶች የተወሰነ ቅርጽና መጠን ያላቸው ቅንጣቶቻቸው በጠንካራ መስህብ ኃይል ተሳስረው በተወሰነና ባልተንቀሳቃሽ ቦታ ላይ ስለሚገኙ ነው።"
+            },
+            {
+                unit: "Unit 2",
+                num: 18,
+                q: "Which state of matter is characterized by having a definite volume but lacking a fixed shape, allowing it to take the shape of whatever container it occupies?",
+                options: ["Solid", "Liquid", "Gas", "Vapor"],
+                ans: "B",
+                en: "Liquids have definite mass and volume, but are free-flowing, causing them to take the shape of their container.",
+                am: "ፈሳሽ (Liquid) የራሱ የሆነ መጠን ቢኖረውም የተወሰነ ቅርጽ ግን የለውም፤ ስለዚህ የያዘውን ዕቃ ቅርጽ ይይዛል።"
+            },
+            {
+                unit: "Unit 2",
+                num: 19,
+                q: "The physical states of matter that are collectively referred to as 'fluids' due to their capacity to flow easily are:",
+                options: ["Solids and liquids", "Solids and gases", "Liquids and gases", "Solids and plasma"],
+                ans: "C",
+                en: "Liquids and gases can move under shear stress, rendering them 'fluids'.",
+                am: "ፈሳሾችና ጋዞች የመፍሰስና የመንቀሳቀስ ባህሪ ስላላቸው በአንድ ላይ 'ፍሉይዶች' (Fluids) በመባል ይጠራሉ።"
+            },
+            {
+                unit: "Unit 2",
+                num: 20,
+                q: "Which of the following properties is an example of an extensive physical property of matter?",
+                options: ["Density", "Melting point", "Mass", "Boiling point"],
+                ans: "C",
+                en: "Extensive properties (like mass or volume) scale directly with the amount of material. Intensive properties (density, boiling point) do not change with sample size.",
+                am: "ሰፊ አካላዊ ባህሪ (Extensive property) የሚባለው እንደ 'ክብደት' (Mass) ያለ የቁስ መጠን ሲጨምር አብሮ የሚጨምር ባህሪ ነው።"
+            },
+            {
+                unit: "Unit 2",
+                num: 21,
+                q: "Which of the following is explicitly classified as a chemical property of a substance?",
+                options: [
+                    "The ability of copper metal to conduct an electrical current.",
+                    "The flammability of ethanol when exposed to an open flame.",
+                    "The distinct sweet odor of an organic ester liquid.",
+                    "The red color of iron(III) oxide powder."
+                ],
+                ans: "B",
+                en: "Flammability describes how a substance reacts chemically with oxygen to produce new products (combustion).",
+                am: "ተቀጣጣይነት (Flammability) ኬሚካላዊ ባህሪ ሲሆን ይህም በኦክስጅን አማካኝነት አዲስ ነገር የመፍጠር ችሎታን ያሳያል።"
+            },
+            {
+                unit: "Unit 2",
+                num: 22,
+                q: "A pure substance differs fundamentally from a mixture because a pure substance:",
+                options: [
+                    "Is always made up of a single individual atom.",
+                    "Can be broken down easily by simple physical sorting methods.",
+                    "Has a uniform, fixed composition and constant characteristic properties throughout.",
+                    "Contains multiple phases that can be seen clearly with the naked eye."
+                ],
+                ans: "C",
+                en: "Pure substances (like elements and compounds) possess fixed chemical compositions and uniform properties, unlike mixtures.",
+                am: "ንጹሕ ቁስ (Pure substance) ከውህድ የሚለየው በቋሚ ኬሚካላዊ ውህደት የተሰራ በመሆኑና በማንኛውም ቦታ አንድ አይነት ኬሚካላዊ ባህሪ ስላለው ነው።"
+            },
+            {
+                unit: "Unit 2",
+                num: 23,
+                q: "Brass and bronze are materials created by fusing different metals together uniformly. They are best classified as:",
+                options: ["Elements", "Compounds", "Homogeneous mixtures (alloys)", "Heterogeneous mixtures"],
+                ans: "C",
+                en: "Alloys like brass and bronze are solid homogeneous mixtures of metals fused uniformly.",
+                am: "ናስ (Brass) እና ነሐስ (Bronze) ብረታብረቶችን በማቅለጥ በእኩል መጠን በማዋሃድ የሚሰሩ 'የአሎይ' (homogeneous mixtures/alloys) ዓይነቶች ናቸው።"
+            },
+            {
+                unit: "Unit 2",
+                num: 24,
+                q: "Which of the following mixtures represents a heterogeneous mixture?",
+                options: [
+                    "A thoroughly dissolved solution of sugar in clear water.",
+                    "Clear, filtered atmospheric air free of suspended particles.",
+                    "A fresh mixture of sand and iron filings.",
+                    "A solution of table salt completely dissolved in water."
+                ],
+                ans: "C",
+                en: "A mixture of sand and iron filings is heterogeneous because its components remain visibly separate and non-uniform.",
+                am: "የአሸዋ እና የብረት ፍርፋሪ ድብልቅ በውስጡ ያሉትን ነገሮች ለይቶ ማየት ስለሚቻል ኢ-አንድ አይነት (Heterogeneous) ድብልቅ ነው።"
+            },
+            {
+                unit: "Unit 2",
+                num: 25,
+                q: "The physical phase change process where a solid converts directly into a gaseous state without passing through an intermediate liquid state is called:",
+                options: ["Melting", "Evaporation", "Sublimation", "Deposition"],
+                ans: "C",
+                en: "Sublimation is the transition from solid directly to gas (e.g., dry ice, naphthalene).",
+                am: "ጠንካራ አካል ሳይቀልጥ በቀጥታ ወደ ጋዝነት የሚቀየርበት ሂደት ንጥረት (Sublimation) ይባላል።"
+            },
+            {
+                unit: "Unit 2",
+                num: 26,
+                q: "Frost forming on a cold window pane during winter when water vapor turns directly into solid ice is a demonstration of:",
+                options: ["Condensation", "Deposition", "Freezing", "Fusion"],
+                ans: "B",
+                en: "Deposition is the phase change from gas directly to solid, bypassing the liquid state.",
+                am: "የውሃ ትነት ሳይቀልጥ በቀጥታ ወደ በረዶነት (ጠንካራ አካል) የሚቀየርበት ሂደት ማከማቸት (Deposition) ይባላል።"
+            },
+            {
+                unit: "Unit 2",
+                num: 27,
+                q: "Which separation technique is most appropriate for isolating pure, drinkable water from a solution of salty sea water?",
+                options: ["Simple filtration using porous filter paper", "Physical sorting using mechanical tweezers", "Simple distillation", "Centrifugation"],
+                ans: "C",
+                en: "Simple distillation separates volatile water by vaporization and condensation, leaving non-volatile salts behind.",
+                am: "ከጨዋማ የባህር ውሃ ውስጥ ንጹህ የመጠጥ ውሃን ለመለየት በጣም ተስማሚው መንገድ ማጣራት/ማንጠብ (Simple distillation) ነው።"
+            },
+            {
+                unit: "Unit 2",
+                num: 28,
+                q: "To separate two completely immiscible liquids, such as cooking oil and water, a student should use a:",
+                options: ["Separating funnel", "Evaporating dish", "Fractionating column", "Filter paper"],
+                ans: "A",
+                en: "A separating funnel isolates immiscible liquids based on their density differences.",
+                am: "እርስ በርስ የማይደባለቁ ፈሳሾችን (እንደ ዘይትና ውሃ) ለመለየት የመለያ ፈንገስ (Separating funnel) ጥቅም ላይ ይውላል።"
+            },
+            {
+                unit: "Unit 2",
+                num: 29,
+                q: "What is the correct sequence of phase changes that occur during the process of distillation?",
+                options: [
+                    "Melting followed immediately by freezing",
+                    "Vaporization (boiling) followed immediately by condensation",
+                    "Sublimation followed immediately by deposition",
+                    "Liquefaction followed immediately by evaporation"
+                ],
+                ans: "B",
+                en: "Distillation functions through boiling (vaporization) followed by rapid cooling (condensation).",
+                am: "የማንጠብ ሂደት (Distillation) የሚከናወነው መጀመሪያ ፈሳሹን በማፍላት (Vaporization) ከዚያም መልሶ በማቀዝቀዝ (Condensation) ነው።"
+            },
+            {
+                unit: "Unit 2",
+                num: 30,
+                q: "Separating a pure solid sample from a hot, saturated solution by lowering the temperature gradually is known as:",
+                options: ["Chromatography", "Decantation", "Crystallization / Cooling", "Magnetic separation"],
+                ans: "C",
+                en: "Crystallization/Cooling forms high-purity crystalline solids as the solvent cools and solubility drops.",
+                am: "የጋለና የጠገበ ውህድ ቀስ በቀስ እንዲቀዘቅዝ በማድረግ ንጹህ ጠንካራ ክሪስታል ማግኘት ክሪስታላይዜሽን (Crystallization) ይባላል።"
+            },
+            {
+                unit: "Unit 2",
+                num: 31,
+                q: "If a block of wood has a mass of 240 g and occupies a physical volume of 300 cm³, what is its exact physical density?",
+                options: ["1.25 g/cm³", "0.80 g/cm³", "7.20 g/cm³", "540 g/cm³"],
+                ans: "B",
+                en: "Density is Mass divided by Volume. Density = 240g / 300 cm³ = 0.80 g/cm³.",
+                am: "ድፍግግት (Density) = ክብደት (Mass) ለ ይዘት (Volume) ሲካፈል ነው። 240g / 300 cm³ = 0.80 g/cm³ ይሆናል።"
+            },
+            {
+                unit: "Unit 2",
+                num: 32,
+                q: "Which of the following represents a physical change rather than a chemical change?",
+                options: [
+                    "The rusting of an iron nail left outside in the rain",
+                    "The souring and curdling of fresh milk",
+                    "The melting of a block of solid wax when heated",
+                    "The burning of a piece of dry paper into gray ash"
+                ],
+                ans: "C",
+                en: "Melting wax changes state but does not create a new chemical substance, keeping its base chemical structure.",
+                am: "የሻማ ሰም መቅለጥ የቁስን አካላዊ ቅርጽ ብቻ ስለሚቀይር አካላዊ ለውጥ (Physical change) ይባላል።"
+            },
+
+            // UNIT 3: ELEMENTS, COMPOUND AND CHEMICAL REACTION (Items 33-48)
+            {
+                unit: "Unit 3",
+                num: 33,
+                q: "Chemical symbol is best defined as:",
+                options: [
+                    "A long text explanation detailing how an experiment is run.",
+                    "A shorthand notation used to represent an element or an atom of an element.",
+                    "An algebraic equation indicating physical velocity.",
+                    "A visual diagram of a laboratory facility."
+                ],
+                ans: "B",
+                en: "A chemical symbol is a shorthand abbreviation identifying an element or one of its atoms.",
+                am: "የኬሚካል ምልክት (Chemical symbol) ማለት የአንድን ኤለመንት አጭር ስያሜ ወይም አንድ አቶም የሚወክል አህጽሮተ-ቃል ነው።"
+            },
+            {
+                unit: "Unit 3",
+                num: 34,
+                q: "Which of the following correctly pairs an element with its valid international chemical symbol?",
+                options: ["Zinc → Zi", "Mercury → Me", "Helium → He", "Sodium → So"],
+                ans: "C",
+                en: "Helium is represented by He. Zinc is Zn, Mercury is Hg, and Sodium is Na.",
+                am: "ሄሊየም በትክክል በ 'He' ይወከላል። ዚንክ በ Zn፣ ሜርኩሪ በ Hg፣ እና ሶዲየም በ Na ይወከላሉ።"
+            },
+            {
+                unit: "Unit 3",
+                num: 35,
+                q: "The chemical symbol 'Fe' represents which of the following elements?",
+                options: ["Fluorine", "Iron", "Lead", "Phosphorus"],
+                ans: "B",
+                en: "The chemical symbol 'Fe' represents Iron, derived from its Latin name Ferrum.",
+                am: "'Fe' የሚለው ኬሚካላዊ ምልክት 'ፈርም' (Ferrum) ከተባለው የላቲን ስም የመጣ ሲሆን 'ብረትን' (Iron) ይወክላል።"
+            },
+            {
+                unit: "Unit 3",
+                num: 36,
+                q: "A chemical formula provides qualitative information by explicitly revealing:",
+                options: [
+                    "The total mass of the compound in grams.",
+                    "The specific kinds or types of elements that make up the compound.",
+                    "The rate at which the compound reacts with water.",
+                    "The exact physical layout of the chemistry laboratory."
+                ],
+                ans: "B",
+                en: "Qualitative data in a chemical formula identifies the specific elements making up the substance.",
+                am: "የኬሚካል ፎርሙላ በባህሪያዊ መረጃ (Qualitative information) ውህዱ ከተሰሩት ኤለመንቶች ዓይነት ምን ምን እንደሆኑ ያሳየናል።"
+            },
+            {
+                unit: "Unit 3",
+                num: 37,
+                q: "The combining power of an element or a group of chemically bonded atoms is scientifically termed its:",
+                options: ["Coefficient", "Subscript", "Valence", "Atomic mass"],
+                ans: "C",
+                en: "Valence represents the chemical combining capacity of an element or radical.",
+                am: "የአንድ ኤለመንት ከሌሎች ጋር የመጣመር አቅም 'ቫለንስ' (Valence) በመባል ይታወቃል።"
+            },
+            {
+                unit: "Unit 3",
+                num: 38,
+                q: "What is the correct chemical formula for the binary compound Magnesium Oxide?",
+                options: ["MgO", "Mg₂O", "MgO₂", "Mg₂O₂"],
+                ans: "A",
+                en: "Since Magnesium has a charge of +2 and Oxygen has a charge of -2, they balance in a 1:1 ratio to form MgO.",
+                am: "ማግኒዚየም (Mg) +2 እና ኦክስጅን (O) -2 ቫለንስ ስላላቸው 1:1 በሆነ ጥምርታ 'MgO' ይሰራሉ።"
+            },
+            {
+                unit: "Unit 3",
+                num: 39,
+                q: "What is the accurate systemic chemical name for the compound represented by the formula FeCl₃?",
+                options: ["Iron chloride", "Iron(II) chloride", "Iron(III) chloride", "Tri-iron chloride"],
+                ans: "C",
+                en: "FeCl₃ contains the Fe³⁺ ion, giving it the systematic name Iron(III) chloride.",
+                am: "በ FeCl₃ ፎርሙላ ውስጥ ብረት +3 ቫለንስ ስላለው ሥያሜው 'Iron(III) chloride' ይባላል።"
+            },
+            {
+                unit: "Unit 3",
+                num: 40,
+                q: "A group of atoms that carries a net positive or negative charge and acts as a single unit during chemical changes is called a:",
+                options: ["Binary molecule", "Polyatomic ion (or compound ion)", "Neutral atom", "Inert gas"],
+                ans: "B",
+                en: "A polyatomic ion is an assembly of covalently bonded atoms with a net electrical charge.",
+                am: "በኬሚካላዊ ለውጥ ጊዜ እንደ አንድ አካል ሆነው የሚያገለግሉ ቻርጅ ያላቸው አቶሞች ስብስብ ፖሊአቶሚክ አዮን (Polyatomic ion) ይባላሉ።"
+            },
+            {
+                unit: "Unit 3",
+                num: 41,
+                q: "In the chemical formula 3H₂O, what do the numbers 3 and 2 represent respectively?",
+                options: [
+                    "3 is the subscript; 2 is the coefficient.",
+                    "3 is the valence; 2 is the charge.",
+                    "3 is the coefficient; 2 is the subscript.",
+                    "Both numbers are independent subscripts."
+                ],
+                ans: "C",
+                en: "The prefix (3) is the coefficient indicating molecular quantity, and the subscript (2) shows atoms per molecule.",
+                am: "በ 3H₂O ውስጥ 3 ኮፊሸንት (Coefficient) ሲሆን ሞለኪውል ብዛትን ያሳያል፤ 2 ደግሞ ሰብስክሪፕት (Subscript) ሲሆን የአቶም ብዛትን ያሳያል።"
+            },
+            {
+                unit: "Unit 3",
+                num: 42,
+                q: "Which of the following is a definitive indication that a chemical reaction has taken place?",
+                options: [
+                    "A solid block melting completely into a liquid state.",
+                    "Formation of a completely new chemical substance with entirely different properties.",
+                    "A large rock breaking down physically into tiny pebbles.",
+                    "Dissolving a spoonful of sugar into clear warm water."
+                ],
+                ans: "B",
+                en: "The primary hallmark of any chemical reaction is the formation of a brand-new chemical substance with distinct properties.",
+                am: "የኬሚካላዊ ግብረመልስ (Chemical reaction) ዋነኛ ማሳያ ሙሉ በሙሉ አዲስ ባህሪ ያለው አዲስ ነገር መፈጠሩ ነው።"
+            },
+            {
+                unit: "Unit 3",
+                num: 43,
+                q: "In a balanced chemical equation, the substances written on the left side of the reaction arrow are called ____________ while those on the right are called ____________.",
+                options: ["Products, Reactants", "Reactants, Products", "Catalysts, Solutes", "Precipitates, Solvents"],
+                ans: "B",
+                en: "Reactants are the starting substances on the left, and products are the resulting substances on the right.",
+                am: "በኬሚካላዊ እኩልታ ውስጥ በግራ በኩል የሚጻፉት መነሻ ቁሶች 'ሪአክታንትስ' (Reactants) ሲባሉ፣ በቀኝ በኩል የሚጻፉት ደግሞ 'ፕሮዳክትስ' (Products) ይባላሉ።"
+            },
+            {
+                unit: "Unit 3",
+                num: 44,
+                q: "Consider the unbalanced chemical equation: Al + Br₂ → AlBr₃. What are the correct stoichiometric coefficients needed to completely balance this equation?",
+                options: ["1, 1, 1", "2, 3, 2", "2, 2, 3", "4, 6, 4"],
+                ans: "B",
+                en: "Balancing the equation gives: 2Al + 3Br₂ → 2AlBr₃, preserving the atom count of both elements on both sides.",
+                am: "እኩልታውን ለማመጣጠን በ Al ፊት 2፣ በ Br₂ ፊት 3፣ እና በ AlBr₃ ፊት 2 ማስቀመጥ ይኖርብናል። (2Al + 3Br₂ → 2AlBr₃)"
+            },
+            {
+                unit: "Unit 3",
+                num: 45,
+                q: "When balancing the chemical equation NH₃ + O₂ → NO + H₂O, what coefficient must be placed in front of water (H₂O) to satisfy the law of conservation of mass?",
+                options: ["2", "4", "6", "3"],
+                ans: "C",
+                en: "The balanced equation is 4NH₃ + 5O₂ → 4NO + 6H₂O. The coefficient of H₂O is 6.",
+                am: "ይህንን እኩልታ ስናመጣጥን 4NH₃ + 5O₂ → 4NO + 6H₂O ስለሚሆን በውሃ (H₂O) ፊት የሚቀመጠው ኮፊሸንት 6 ነው።"
+            },
+            {
+                unit: "Unit 3",
+                num: 46,
+                q: "Which of the following daily processes utilizes a chemical reaction in a highly constructive or intentional manner?",
+                options: [
+                    "Chopping dry wood to prepare fuel for a stove.",
+                    "Using an alkaline baking soda compound to neutralize excess stomach acidity.",
+                    "Freezing fresh water to make ice cubes for a drink.",
+                    "Crushing large rock salt crystal into fine table salt powder."
+                ],
+                ans: "B",
+                en: "Neutralization of stomach acid with mild baking soda (sodium bicarbonate) is a constructive chemical reaction used in daily life.",
+                am: "ቤኪንግ ሶዳ ተጠቅመን የሆድ አሲድነትን ማመጣጠን (Neutralization) ጠቃሚና ኬሚካላዊ ግብረመልስን የሚጠቀም የዕለት ተዕለት ተግባር ነው።"
+            },
+            {
+                unit: "Unit 3",
+                num: 47,
+                q: "How many total atoms of oxygen are present in a single structural unit of Aluminum Sulfate, Al₂(SO₄)₃?",
+                options: ["4 atoms", "3 atoms", "7 atoms", "12 atoms"],
+                ans: "D",
+                en: "In Al₂(SO₄)₃, there are 3 sulfate groups, each containing 4 oxygen atoms, yielding 3 × 4 = 12 oxygen atoms.",
+                am: "በ Al₂(SO₄)₃ ፎርሙላ ውስጥ በቅንፍ ውስጥ ያሉት 4 የኦክስጂን አቶሞች በውጪ ባለው 3 ተባዝተው በአጠቃላይ 12 የኦክስጂን አቶሞችን ይሰጣሉ።"
+            },
+            {
+                unit: "Unit 3",
+                num: 48,
+                q: "The Law of Conservation of Mass states that during an ordinary chemical reaction, matter is:",
+                options: [
+                    "Completely created out of nothing",
+                    "Destroyed permanently into energy",
+                    "Neither created nor destroyed, meaning total mass remains constant",
+                    "Constantly changing its total nuclear atomic number"
+                ],
+                ans: "C",
+                en: "The Law of Conservation of Mass states that matter can neither be created nor destroyed in chemical changes; total reactant mass equals product mass.",
+                am: "የክብደት ጥበቃ ሕግ (Law of Conservation of Mass) እንደሚለው ቁስ በኬሚካላዊ ለውጦች አይፈጠርም ወይም አይጠፋም፤ ጠቅላላ ክብደቱ ቋሚ ሆኖ ይቆያል።"
+            },
+
+            // UNIT 4: CELL AS THE BASIS OF LIFE (Items 49-64)
+            {
+                unit: "Unit 4",
+                num: 49,
+                q: "Who is credited with the initial historical discovery of cells in 1665 while examining thin slices of cork under a primitive microscope?",
+                options: ["Anton van Leeuwenhoek", "Robert Hooke", "Theodor Schwann", "Matthias Schleiden"],
+                ans: "B",
+                en: "Robert Hooke discovered and coined the term 'cell' in 1665 when observing dead cork tissue.",
+                am: "ሮበርት ሁክ በ1665 እ.ኤ.አ የኮርክን ክፍልፋይ በአጉሊ መነጽር በመመልከት ለመጀመሪያ ጊዜ ሴሎችን ያገኘና ስያሜውን የሰጠ ሳይንቲስት ነው።"
+            },
+            {
+                unit: "Unit 4",
+                num: 50,
+                q: "Anton van Leeuwenhoek made a groundbreaking contribution to cell biology by being the first person to observe:",
+                options: [
+                    "Non-living mineral crystal structures.",
+                    "Living, moving unicellular micro-organisms in a drop of water.",
+                    "The complete planetary orbit of Earth.",
+                    "Large plant vascular root bundles."
+                ],
+                ans: "B",
+                en: "Anton van Leeuwenhoek built advanced microscope lenses and observed living cells, which he called 'animalcules'.",
+                am: "አንቶን ቫን ሊቨንሁክ የተሻለ አጉሊ መነጽር በመሥራት በውሃ ጠብታ ውስጥ የሚንቀሳቀሱ ነጠላ ሴል ያላቸው ጥቃቅን ህይወት ያላቸውን ፍጥረታት ለመጀመሪያ ጊዜ ተመልክቷል።"
+            },
+            {
+                unit: "Unit 4",
+                num: 51,
+                q: "Which of the following statements is a core tenet of the unified Cell Theory formulated by Schleiden, Schwann, and Virchow?",
+                options: [
+                    "All cells contain a rigid cell wall composed of cellulose.",
+                    "Cells can form spontaneously from non-living matter anytime.",
+                    "The cell is the basic structural and functional unit of all living organisms.",
+                    "All living organisms are multicellular."
+                ],
+                ans: "C",
+                en: "The unified Cell Theory states that all living organisms are composed of cells, and cells are the structural and functional unit of life.",
+                am: "የሴል ቲዎሪ (Cell Theory) ዋነኛ ሃሳብ፡ ሴል የማንኛውም ሕይወት ላለው ነገር ሁሉ መሠረታዊ የቅርጽና የተግባር መለኪያ ክፍላቸው መሆኑ ነው።"
+            },
+            {
+                unit: "Unit 4",
+                num: 52,
+                q: "If a student is using a compound light microscope with an eyepiece lens magnified at 10× and an objective lens set to 40x, what is the total magnification of the specimen being observed?",
+                options: ["50×", "30x", "400×", "4000×"],
+                ans: "C",
+                en: "Total magnification is calculated by multiplying the eyepiece magnification by the objective lens magnification (10 × 40 = 400×).",
+                am: "ጠቅላላ ማጉላት የሚሰላው የአይን ሌንስን በዓላማ ሌንስ ማጉላት በማባዛት ነው (10 × 40 = 400x)።"
+            },
+            {
+                unit: "Unit 4",
+                num: 53,
+                q: "Which specific part of a compound light microscope is responsible for controlling the total amount of light that passes up through the stage to illuminate the specimen?",
+                options: ["Eyepiece", "Diaphragm", "Coarse adjustment knob", "Stage clips"],
+                ans: "B",
+                en: "The diaphragm controls the width of the light cone entering the stage opening to illuminate the slide.",
+                am: "ዲያፍራም (Diaphragm) በአጉሊ መነጽር ውስጥ ወደ ናሙናው የሚገባውን የብርሃን መጠን ለመቆጣጠር የሚያገለግል ክፍል ነው።"
+            },
+            {
+                unit: "Unit 4",
+                num: 54,
+                q: "Cells that lack a distinct, membrane-bound nucleus and other internal organelle structures are classified as:",
+                options: ["Eukaryotic", "Prokaryotic", "Multicellular", "Plant cells"],
+                ans: "B",
+                en: "Prokaryotic cells (like bacteria) lack a defined nuclear envelope or membrane-bound organelles.",
+                am: "የተወሰነ የኒውክሊየስ ሽፋንና ሌሎች የውስጥ አካላት የሌሏቸው ሴሎች ፕሮካርዮቲክ (Prokaryotic) ይባላሉ።"
+            },
+            {
+                unit: "Unit 4",
+                num: 55,
+                q: "Which organelle is commonly referred to as the 'powerhouse of the cell' because it is the primary site of cellular respiration and energy production?",
+                options: ["Nucleus", "Chloroplast", "Mitochondrion", "Ribosome"],
+                ans: "C",
+                en: "The mitochondrion synthesizes ATP energy through cellular respiration, earning the moniker 'powerhouse'.",
+                am: "ማይቶኮንድርያ (Mitochondrion) ለሴል የሚያስፈልገውን ኃይል (ATP) የሚያመነጭ በመሆኑ የሴል 'የኃይል ማመንጫ' ይባላል።"
+            },
+            {
+                unit: "Unit 4",
+                num: 56,
+                q: "Which structural feature is present in typical plant cells but completely absent in animal cells?",
+                options: ["Cell membrane", "Cytoplasm", "Cell wall", "Nucleus"],
+                ans: "C",
+                en: "Plant cells feature rigid cellulose cell walls and chloroplasts, which are absent in animal cells.",
+                am: "የሴል ግድግዳ (Cell wall) በእጽዋት ሴሎች ላይ ብቻ የሚገኝ ሲሆን በእንስሳት ሴሎች ላይ ግን አይገኝም።"
+            },
+            {
+                unit: "Unit 4",
+                num: 57,
+                q: "What is the primary biological function of chloroplasts found within green plant cells?",
+                options: [
+                    "Synthesizing proteins for cellular repair.",
+                    "Storing hereditary genetic material.",
+                    "Carrying out photosynthesis to manufacture food using light energy.",
+                    "Breaking down cellular waste products via digestion."
+                ],
+                ans: "C",
+                en: "Chloroplasts contain chlorophyll pigments that absorb light energy to carry out photosynthesis.",
+                am: "ክሎሮፕላስት (Chloroplast) በውስጡ የፀሐይ ብርሃንን በመጠቀም ምግብ የማዘጋጀት ሂደት ወይም ፎቶሲንተሲስን ያከናውናል።"
+            },
+            {
+                unit: "Unit 4",
+                num: 58,
+                q: "The jelly-like fluid medium that fills the interior of a cell and houses all the cellular organelles is the:",
+                options: ["Nucleoplasm", "Cytoplasm", "Vacuolar sap", "Cell matrix"],
+                ans: "B",
+                en: "The cytoplasm is the gelatinous fluid filling the cell, serving as the site of biochemical processes.",
+                am: "ሳይቶፕላዝም (Cytoplasm) በሴል ውስጥ የሚገኝ የሰውነት ፈሳሽ ሲሆን ሁሉንም የሴል አካላትን በውስጡ ይይዛል።"
+            },
+            {
+                unit: "Unit 4",
+                num: 59,
+                q: "Which cellular structure regulates the entry and exit of substances, maintaining a stable internal environment for the cell?",
+                options: ["Cell Wall", "Plasma (Cell) Membrane", "Nuclear Envelope", "Endoplasmic Reticulum"],
+                ans: "B",
+                en: "The selectively-permeable plasma membrane controls what substances enter or exit the cellular environment.",
+                am: "የሴል ሽፋን (Cell membrane) ወደ ሴል ውስጥ የሚገቡና የሚወጡ ቁሶችን የሚቆጣጠር መራጭ ሽፋን ነው።"
+            },
+            {
+                unit: "Unit 4",
+                num: 60,
+                q: "An organism consisting of a single independent cell that performs all vital life functions within that single unit is described as:",
+                options: ["Multicellular", "Unicellular", "Tissue-level", "Organ-system level"],
+                ans: "B",
+                en: "Unicellular organisms carry out all physiological functions within a single individual cell.",
+                am: "ሁሉንም የሕይወት ተግባራት በአንድ ሴል ብቻ የሚያከናውን ፍጡር ነጠላ-ሴል (Unicellular) ይባላል።"
+            },
+            {
+                unit: "Unit 4",
+                num: 61,
+                q: "Which of the following sequences represents the correct hierarchical order of biological organization from simplest to most complex?",
+                options: [
+                    "Tissue → Cell → Organ → Organ System",
+                    "Cell → Tissue → Organ → Organ System",
+                    "Organ → Organ System → Tissue → Cell",
+                    "Cell → Organ → Tissue → Organ System"
+                ],
+                ans: "B",
+                en: "The hierarchical biological sequence of structural complexity is: Cells group into Tissues, Tissues build Organs, and Organs comprise Organ Systems.",
+                am: "በትክክለኛው የባዮሎጂካል ቅደም-ተከተል መሠረት፡ ሴል → ቲሹ → ኦርጋን → ኦርጋን ሲስተም ይሆናል።"
+            },
+            {
+                unit: "Unit 4",
+                num: 62,
+                q: "Human red blood cells are specialized to optimize which specific biological function?",
+                options: [
+                    "Conducting high-speed electrical signals.",
+                    "Transporting vital oxygen molecules throughout the body.",
+                    "Contracting to allow body movement.",
+                    "Producing defensive antibodies against pathogens."
+                ],
+                ans: "B",
+                en: "Red blood cells (erythrocytes) are biconcave, lacking a nucleus to optimize the transport of oxygen bound to hemoglobin.",
+                am: "የሰው ልጅ ቀይ የደም ሴሎች ኦክስጅንን በመላው የሰውነታችን ክፍል ለማጓጓዝ የተለዩና የጎለበቱ ሴሎች ናቸው።"
+            },
+            {
+                unit: "Unit 4",
+                num: 63,
+                q: "Which organelle serves as the cell's control center because it stores the hereditary genetic information (DNA)?",
+                options: ["Golgi body", "Lysosome", "Nucleus", "Vacuole"],
+                ans: "C",
+                en: "The nucleus houses the genetic blueprint (DNA) and directs all cellular activities, serving as the cell's main command center.",
+                am: "ኒውክሊየስ (Nucleus) የዘር ውርስ መረጃን (DNA) በውስጡ በመያዝ የሴሉን አጠቃላይ እንቅስቃሴ የሚመራ የቁጥጥር ማዕከል ነው።"
+            },
+            {
+                unit: "Unit 4",
+                num: 64,
+                q: "When focusing a specimen under high power magnification, which part of the microscope should you use to sharpen the image clarity safely?",
+                options: ["Coarse adjustment knob", "Fine adjustment knob", "Mirror or light switch", "Revolving nosepiece"],
+                ans: "B",
+                en: "The fine adjustment knob should always be used under high power to sharpen resolution without damaging the delicate specimen slide.",
+                am: "በትልቅ ማጉያ (high power) ስር ስዕሉን ለማጥራትና ደህንነቱን ለመጠበቅ በትንሹ ማንቀሳቀሻ (Fine adjustment knob) ብቻ መጠቀም አለብን።"
+            },
+
+            // UNIT 5: LIVING THINGS AND THEIR DIVERSITY (Items 65-80)
+            {
+                unit: "Unit 5",
+                num: 65,
+                q: "The formal scientific practice of identifying, naming, and systematically classifying living organisms based on shared traits is called:",
+                options: ["Ecology", "Anatomy", "Taxonomy", "Physiology"],
+                ans: "C",
+                en: "Taxonomy is the science of grouping, defining, and naming biological organisms based on shared morphological and genetic traits.",
+                am: "ፍጥረታትን የመለየት፣ የመሰየም እና በቡድን የመመደብ ሳይንሳዊ ሂደት ታክሶኖሚ (Taxonomy) በመባል ይታወቃል።"
+            },
+            {
+                unit: "Unit 5",
+                num: 66,
+                q: "Who developed the widely accepted modern binomial nomenclature system for naming species?",
+                options: ["Charles Darwin", "Gregor Mendel", "Carl Linnaeus", "Louis Pasteur"],
+                ans: "C",
+                en: "Carl Linnaeus, an 18th-century Swedish botanist, established the two-part naming standard of binomial nomenclature.",
+                am: "ካርል ሊኒየስ (Carl Linnaeus) ባይኖሚያል ኖመንክሌቸር (Binomial Nomenclature) የተባለውን የሁለት ቃል ስያሜ ዘዴ የፈጠረ የሳይንስ አባት ነው።"
+            },
+            {
+                unit: "Unit 5",
+                num: 67,
+                q: "In the scientific name Canis familiaris (the domestic dog), the first word Canis denotes which taxonomic category?",
+                options: ["Species", "Family", "Genus", "Class"],
+                ans: "C",
+                en: "In binomial nomenclature, the first word indicates the Genus (capitalized), and the second word is the species (lowercase).",
+                am: "በሳይንሳዊ ስም 'Canis familiaris' ውስጥ የመጀመሪያው ቃል 'Canis' ጂነስን (Genus) ሲወክል፣ ሁለተኛው ዝርያን (Species) ያሳያል።"
+            },
+            {
+                unit: "Unit 5",
+                num: 68,
+                q: "Which sequence correctly displays the seven primary taxonomic ranks of classification from the most inclusive (broadest) down to the most specific category?",
+                options: [
+                    "Species, Genus, Family, Order, Class, Phylum, Kingdom",
+                    "Kingdom, Phylum, Class, Order, Family, Genus, Species",
+                    "Kingdom, Class, Phylum, Family, Order, Genus, Species",
+                    "Phylum, Kingdom, Order, Class, Family, Species, Genus"
+                ],
+                ans: "B",
+                en: "The taxonomic hierarchy runs from: Kingdom, Phylum, Class, Order, Family, Genus, to Species.",
+                am: "በትክክለኛው የደረጃ ቅደም-ተከተል መሠረት፡ ኪንግደም → ፋይለም → ክላስ → ኦርደር → ፋሚሊ → ጂነስ → ስፒሺስ ይሆናል።"
+            },
+            {
+                unit: "Unit 5",
+                num: 69,
+                q: "Organisms belonging to Kingdom Monera are distinctly characterized by being:",
+                options: ["Multicellular eukaryotes", "Unicellular prokaryotes (such as bacteria)", "Multicellular heterotrophs", "Unicellular autotrophic protists"],
+                ans: "B",
+                en: "Kingdom Monera contains single-celled organisms with a prokaryotic cellular structure (such as bacteria).",
+                am: "በኪንግደም ሞኔራ (Monera) ስር የሚመደቡት ፍጥረታት እንደ ባክቴሪያ ያሉ ባለአንድ ሴል ፕሮካርዮት (Unicellular prokaryotes) ናቸው።"
+            },
+            {
+                unit: "Unit 5",
+                num: 70,
+                q: "Microscopic eukaryotic organisms that can be either single-celled autotrophs or heterotrophs, such as Amoeba and Paramecium, belong to Kingdom:",
+                options: ["Fungi", "Monera", "Protista", "Plantae"],
+                ans: "C",
+                en: "Kingdom Protista comprises diverse, mostly unicellular eukaryotic organisms (like Amoeba, Paramecium, and Algae).",
+                am: "እንደ አሜባና ፓራሚሲየም ያሉ ጥቃቅን የዩካርዮት ፍጥረታት በኪንግደም ፕሮቲስታ (Protista) ስር ይመደባሉ።"
+            },
+            {
+                unit: "Unit 5",
+                num: 71,
+                q: "A biologist observes an organism that absorbs nutrients directly from decaying organic matter, has a cell wall made of chitin, and lacks chlorophyll. This organism belongs to Kingdom:",
+                options: ["Plantae", "Fungi", "Animalia", "Monera"],
+                ans: "B",
+                en: "Fungi are non-photosynthetic saprophytic organisms with cell walls made of chitin, absorbing digested organic matters.",
+                am: "የበሰበሱ ነገሮችን በመምጠጥ የሚመገቡ፣ የሴል ግድግዳቸው ከቺቲን የተሰራ እና ክሎሮፊል የሌላቸው ፍጥረታት በፈንገስ (Fungi) ስር ይመደባሉ።"
+            },
+            {
+                unit: "Unit 5",
+                num: 72,
+                q: "Plants that lack specialized vascular tissues (xylem and phloem) for transporting water and nutrients, such as mosses, are collectively classified as:",
+                options: ["Pteridophytes", "Gymnosperms", "Bryophytes", "Angiosperms"],
+                ans: "C",
+                en: "Bryophytes are small, non-vascular land plants (such as mosses and liverworts) that absorb water directly via osmosis.",
+                am: "የውሃና የምግብ ማስተላለፊያ ቱቦዎች (Xylem & Phloem) የሌላቸው እጽዋት እንደ ሽበት/ሙስ ያሉ ብራዮፋይትስ (Bryophytes) በመባል ይጠራሉ።"
+            },
+            {
+                unit: "Unit 5",
+                num: 73,
+                q: "Ferns are evolutionary unique because they are classified as:",
+                options: [
+                    "Non-vascular seedless plants.",
+                    "Vascular seedless plants (Pteridophytes).",
+                    "Seed-producing vascular gymnosperms.",
+                    "Flower-bearing angiosperms."
+                ],
+                ans: "B",
+                en: "Ferns (Pteridophytes) have vascular tissues but do not produce flowers or seeds, reproducing via spores.",
+                am: "ፈርኖች (Ferns) የውሃ ማስተላለፊያ ቱቦዎች ያላቸው ነገር ግን ዘር የማያፈሩ (Vascular seedless plants) እጽዋት ናቸው።"
+            },
+            {
+                unit: "Unit 5",
+                num: 74,
+                q: "Gymnosperms differ fundamentally from Angiosperms because Gymnosperms:",
+                options: [
+                    "Completely lack any vascular transport system.",
+                    "Produce naked seeds that are typically borne in protective cones.",
+                    "Produce bright flowers to attract insect pollinators.",
+                    "Are entirely unicellular microscopic organisms."
+                ],
+                ans: "B",
+                en: "Gymnosperms bear exposed or 'naked' seeds on modified leaves or cones. Angiosperms produce seeds enclosed within protective fruits.",
+                am: "ጂምኖስፐርምስ (Gymnosperms) ከአንጂዮስፐርምስ የሚለዩት የተሸፈነ ዘር ሳይሆን ግልጽ (Naked) ዘሮችን በኮን መልክ ስለሚያመርቱ ነው።"
+            },
+            {
+                unit: "Unit 5",
+                num: 75,
+                q: "Animals that lack an internal backbone or vertebral column are collectively known as:",
+                options: ["Vertebrates", "Invertebrates", "Endothermic", "Mammals"],
+                ans: "B",
+                en: "Invertebrates are animals without backbones or vertebral columns, representing about 95% of animal diversity.",
+                am: "የጀርባ አጥንት የሌላቸው እንስሳት በሙሉ በአንድ ላይ ኢንቨርቴብሬትስ (Invertebrates) በመባል ይጠራሉ።"
+            },
+            {
+                unit: "Unit 5",
+                num: 76,
+                q: "To which invertebrate phylum do flatworms, such as tapeworms, belong?",
+                options: ["Annelida", "Nematoda", "Platyhelminthes", "Arthropoda"],
+                ans: "C",
+                en: "Flatworms (like tapeworms and planarians) are classified under the phylum Platyhelminthes.",
+                am: "እንደ ኮሶ ትል ያሉ ጠፍጣፋ ትሎች ፕላቲሄልሚንቴስ (Platyhelminthes) በሚባለው ፋይለም ስር ይመደባሉ።"
+            },
+            {
+                unit: "Unit 5",
+                num: 77,
+                q: "Which phylum contains animals with jointed appendages and a hard chitinous exoskeleton, making up the largest group in Kingdom Animalia?",
+                options: ["Mollusca", "Arthropoda", "Echinodermata", "Porifera"],
+                ans: "B",
+                en: "Arthropods are distinguished by segmented bodies, jointed limbs, and chitinous exoskeletons, representing the largest phylum.",
+                am: "የተያያዙ እግሮችና ጠንካራ የውጭ ሽፋን (exoskeleton) ያላቸው ፍጥረታት አርትሮፖዳ (Arthropoda) በሚባለው ግዙፍ ፋይለም ስር ይመደባሉ።"
+            },
+            {
+                unit: "Unit 5",
+                num: 78,
+                q: "Animals whose internal body temperature fluctuates along with changes in the environmental temperature are scientifically termed:",
+                options: ["Endothermic", "Poikilothermic (Cold-blooded)", "Homeothermic", "Mammalian"],
+                ans: "B",
+                en: "Poikilotherms (commonly called cold-blooded animals) cannot internally regulate body temperature, which changes with their surroundings.",
+                am: "የሰውነት ሙቀታቸውን ከአካባቢው ሁኔታ ጋር የሚቀያይሩ እንስሳት ፖይኪሎተርሚክ ወይም ቀዝቃዛ ደም ያላቸው (Cold-blooded) ይባላሉ።"
+            },
+            {
+                unit: "Unit 5",
+                num: 79,
+                q: "Flowering plants whose seeds can be split cleanly into two distinct seed leaves or cotyledons are called:",
+                options: ["Monocotyledons", "Dicotyledons", "Gymnosperms", "Algae"],
+                ans: "B",
+                en: "Dicotyledonous plants produce seeds that contain two distinct cotyledons or embryonic seed leaves.",
+                am: "ዘራቸው በሁለት ሊከፈል የሚችል የአበባ እጽዋት ዲኮቲሌደንስ (Dicotyledons) በመባል ይጠራሉ።"
+            },
+            {
+                unit: "Unit 5",
+                num: 80,
+                q: "Which of the following structural characteristics is a unique identifying feature of all structural animals in Class Mammalia?",
+                options: [
+                    "Possession of feathers and hard scales",
+                    "Presence of mammary glands and hair/fur on the skin",
+                    "Respiration exclusively through wet larval gills",
+                    "A three-chambered heart and cold-blooded metabolism"
+                ],
+                ans: "B",
+                en: "Mammals are distinguished from all other vertebrates by the presence of mammary glands to feed offspring and hair or fur on their skin.",
+                am: "አጥቢዎች (Mammals) ከሌሎች የሚለዩት በሰውነታቸው ላይ ፀጉር ወይም ሱፍ በመኖሩና ልጆቻቸውን በጡት እጢ ማጥባት በመቻላቸው ነው።"
+            },
+
+            // UNIT 6: EARTH IN SPACE (Items 81-96)
+            {
+                unit: "Unit 6",
+                num: 81,
+                q: "Which statement accurately describes the true physical shape of planet Earth?",
+                options: [
+                    "It is a perfect, immaculate geometrical sphere.",
+                    "It is a completely flat circular disc floating in space.",
+                    "It is an oblate spheroid, flattened slightly at the poles and bulging at the equator.",
+                    "It is a perfect square pyramid."
+                ],
+                ans: "C",
+                en: "The rotation of Earth creates centrifugal forces that flatten it at the poles and bulge it at the equator, forming an oblate spheroid.",
+                am: "የመሬት እውነተኛ ቅርጽ በዋልታዎቹ በኩል ሰልጠጥ ያለና በኢኳተር አካባቢ ደግሞ ጎበጥ ያለ ወይም ኦብሌት ስፌሮይድ (Oblate spheroid) ይባላል።"
+            },
+            {
+                unit: "Unit 6",
+                num: 82,
+                q: "Which of the following provides compelling empirical evidence confirming the curved, spherical nature of Earth?",
+                options: [
+                    "The observation that a departing sailing ship appears to sink gradually below the ocean horizon.",
+                    "The alternate occurrence of high and low ocean tides.",
+                    "The fact that wind blows in different directions across valleys.",
+                    "The seasonal migration of birds across continents."
+                ],
+                ans: "A",
+                en: "When a ship sails away, its hull disappears below the horizon before its mast, proving that the ocean surface is curved.",
+                am: "መርከቦች ከወደብ ሲርቁ ቀስ በቀስ እየሰመጡ የሚመስሉበት ክስተት መሬት የተከበበች/የተጠማዘዘች መሆንዋን አንዱ ማረጋገጫ ነው።"
+            },
+            {
+                unit: "Unit 6",
+                num: 83,
+                q: "Because of the equatorial bulge, how do Earth's diameters compare?",
+                options: [
+                    "The polar diameter is exactly equal to the equatorial diameter.",
+                    "The equatorial diameter is slightly wider than the polar diameter.",
+                    "The polar diameter is twice as wide as the equatorial diameter.",
+                    "The Earth has no measurable polar diameter."
+                ],
+                ans: "B",
+                en: "Due to rotation, Earth's equatorial diameter is about 43 km wider than its polar diameter.",
+                am: "በመሬት መጎብጥ ምክንያት፣ የኢኳተር ዲያሜትር (Equatorial diameter) ከዋልታ ዲያሜትር በትንሹ ይበልጣል።"
+            },
+            {
+                unit: "Unit 6",
+                num: 84,
+                q: "The solid, outermost rocky shell of Earth that comprises all continental mass and oceanic floors is called the:",
+                options: ["Core", "Mantle", "Crust (Lithosphere)", "Atmosphere"],
+                ans: "C",
+                en: "The crust (or lithosphere) is the cool, brittle, outermost rocky layer of Earth.",
+                am: "የመሬት ውጫዊ ጠንካራና ድንጋያማ ክፍል መሬት ቅርፊት ወይም ሊቶስፌር (Lithosphere) ይባላል።"
+            },
+            {
+                unit: "Unit 6",
+                num: 85,
+                q: "Earth's atmosphere is held securely around our planet by:",
+                options: [
+                    "Magnetic lines of force from the poles.",
+                    "The powerful gravitational pull of Earth.",
+                    "Solar wind pressures pushing from deep space.",
+                    "Volcanic gas emissions."
+                ],
+                ans: "B",
+                en: "The Earth's gravity pulls gas molecules inward, preventing them from escaping into the vacuum of space.",
+                am: "መሬት በራሷ የስበት ኃይል (Gravitational pull) አማካኝነት ከባቢ አየርን ስባ አቅርባ ትይዛለች።"
+            },
+            {
+                unit: "Unit 6",
+                num: 86,
+                q: "Which layer of the atmosphere is closest to Earth's surface and contains nearly all weather phenomena and atmospheric water vapor?",
+                options: ["Stratosphere", "Mesosphere", "Troposphere", "Thermosphere"],
+                ans: "C",
+                en: "The troposphere is the lowest atmospheric layer, holding 75% of atmospheric mass and almost all water vapor.",
+                am: "ለመሬት በጣም ቅርብ የሆነውና የአየር ንብረት ለውጦች የሚከናወኑበት የታችኛው የከባቢ አየር ክፍል ትሮፖስፌር (Troposphere) ይባላል።"
+            },
+            {
+                unit: "Unit 6",
+                num: 87,
+                q: "Commercial jet airplanes prefer to cruise in the lower region of which atmospheric layer to avoid turbulent weather?",
+                options: ["Troposphere", "Stratosphere", "Thermosphere", "Exosphere"],
+                ans: "B",
+                en: "The stratosphere has stable, dry, horizontal airflow without weather turbulence, making it ideal for jet airplanes.",
+                am: "አውሮፕላኖች የአየር ሁከትን ለማስወገድ ከትሮፖስፌር በላይ ባለው ስትራቶስፌር (Stratosphere) ንብርብር ውስጥ መብረር ይመርጣሉ።"
+            },
+            {
+                unit: "Unit 6",
+                num: 88,
+                q: "Earth completes one full rotation on its internal axis approximately every ____________ which directly causes ____________.",
+                options: [
+                    "365.25 days, the changing of the seasons",
+                    "24 hours, the cycle of day and night",
+                    "28 days, the lunar phases",
+                    "12 hours, high and low ocean tides"
+                ],
+                ans: "B",
+                en: "Earth rotates on its axis once every 24 hours, producing the cycle of daylight and night.",
+                am: "መሬት በራሷ ዘንግ ላይ ለመዞር 24 ሰዓት የሚፈጅባት ሲሆን ይህም የቀንና የሌሊት መፈራረቅን ያስከትላል።"
+            },
+            {
+                unit: "Unit 6",
+                num: 89,
+                q: "What is the primary physical consequence of Earth's annual revolution around the Sun along with its tilted axis?",
+                options: [
+                    "Continuous global volcanic activity.",
+                    "The cyclical progression of different seasons.",
+                    "The daily variation of ocean tides.",
+                    "Constant shifting of Earth's magnetic poles."
+                ],
+                ans: "B",
+                en: "The orbit of Earth combined with its axial tilt of 23.5° changes solar angle exposures, creating seasons.",
+                am: "መሬት ዘንበል ባለ ዘንግ ሆና በፀሐይ ዙሪያ የምታደርገው አመታዊ ኡደት ወቅቶች (Seasons) እንዲፈራረቁ ያደርጋል።"
+            },
+            {
+                unit: "Unit 6",
+                num: 90,
+                q: "The subsystem of Earth that encompasses all liquid, solid, and gaseous water forms on the planet is the:",
+                options: ["Lithosphere", "Biosphere", "Hydrosphere", "Atmosphere"],
+                ans: "C",
+                en: "The hydrosphere contains all planetary water components, including oceans, rivers, glaciers, groundwater, and water vapor.",
+                am: "በመሬት ላይ የሚገኘውን ማንኛውንም የውሃ ክምችት የያዘው የመሬት ክፍል ሃይድሮስፌር (Hydrosphere) ይባላል።"
+            },
+            {
+                unit: "Unit 6",
+                num: 91,
+                q: "Which part of the Earth system represents the zone where all living organisms exist and interact with the physical environment?",
+                options: ["Geosphere", "Biosphere", "Stratosphere", "Core"],
+                ans: "B",
+                en: "The biosphere encompasses all global ecological zones where life exists and interacts with abiotic systems.",
+                am: "ህይወት ያላቸው ፍጥረታት በሙሉ የሚገኙበትና እርስ በርስ የሚገናኙበት የመሬት ክፍል ባዮስፌር (Biosphere) ይባላል።"
+            },
+            {
+                unit: "Unit 6",
+                num: 92,
+                q: "In the hydrological cycle, water moves from the liquid surfaces of oceans and lakes into the atmosphere as water vapor via:",
+                options: ["Precipitation", "Condensation", "Evaporation", "Deposition"],
+                ans: "C",
+                en: "Evaporation is the phase change where thermal energy converts surface liquid water into water vapor.",
+                am: "ፈሳሽ ውሃ ከውቅያኖስና ከሐይቆች ወደ ከባቢ አየር በትነት መልክ የሚሸጋገርበት ሂደት ትነት (Evaporation) ይባላል።"
+            },
+            {
+                unit: "Unit 6",
+                num: 93,
+                q: "Plants play an active role in returning water vapor to the atmosphere through which specialized physiological process?",
+                options: ["Photosynthesis", "Transpiration", "Respiration", "Nitrogen fixation"],
+                ans: "B",
+                en: "Transpiration is the process where plants release water vapor into the air through small pores called stomata.",
+                am: "እጽዋት በቅጠሎቻቸው ቀዳዳዎች (Stomata) በኩል ውሃን በትነት መልክ ወደ ከባቢ አየር የሚለቁበት ሂደት ትንፈሳ/ትራንስፒሬሽን (Transpiration) ይባላል።"
+            },
+            {
+                unit: "Unit 6",
+                num: 94,
+                q: "Which step in the natural carbon cycle is directly responsible for removing carbon dioxide gas from the atmosphere?",
+                options: [
+                    "Volcanic eruption of ash.",
+                    "Cellular respiration by land animals.",
+                    "Combustion of fossil fuels in factory plants.",
+                    "Photosynthesis performed by green plants."
+                ],
+                ans: "D",
+                en: "Photosynthesis is the primary process that absorbs atmospheric carbon dioxide to produce glucose.",
+                am: "በተፈጥሮ የካርቦን ዑደት ውስጥ አረንጓዴ እጽዋት የሚያከናውኑት ፎቶሲንተሲስ ካርቦን ዳይኦክሳይድን ከአየር ላይ በመቀነስ ትልቅ ሚና ይጫወታል።"
+            },
+            {
+                unit: "Unit 6",
+                num: 95,
+                q: "Which chemical gas is the most abundant component inside Earth's atmospheric layer, making up roughly 78% of dry air?",
+                options: ["Oxygen", "Carbon dioxide", "Nitrogen", "Argon"],
+                ans: "C",
+                en: "Nitrogen gas (N₂) is the most abundant gas in the atmosphere, comprising about 78.08% of dry air.",
+                am: "ከባቢ አየር ውስጥ በብዛት የሚገኘው ጋዝ ናይትሮጅን (Nitrogen) ሲሆን መጠኑም 78% ያህል ነው።"
+            },
+            {
+                unit: "Unit 6",
+                num: 96,
+                q: "The innermost, incredibly hot layer of the Earth located directly underneath the mantle is called the:",
+                options: ["Lithosphere", "Crust", "Biosphere", "Core"],
+                ans: "D",
+                en: "The core is Earth's innermost metallic layer, consisting of a liquid outer core and a solid inner core.",
+                am: "ከማንትል በታች የሚገኘውና በጣም ሞቃት የሆነው የመሬት መካከለኛው ክፍል ኒውክሊየስ ወይም ኮር (Core) ይባላል።"
+            },
+
+            // UNIT 7: MOTION, FORCE, ENERGY AND ENERGY RESOURCES (Items 97-114)
+            {
+                unit: "Unit 7",
+                num: 97,
+                q: "In physics, motion is formally defined as:",
+                options: [
+                    "The absolute internal chemical composition of a material body.",
+                    "A continuous change in the position of an object over time relative to a fixed reference point.",
+                    "The total mass of an object measured on a laboratory scale.",
+                    "The internal thermal state of an isolated matter sample."
+                ],
+                ans: "B",
+                en: "Motion is the change in position of an object relative to a stationary reference frame over time.",
+                am: "እንቅስቃሴ (Motion) ማለት አንድ ቁስ ካለበት መነሻ ነጥብ አንጻር በጊዜ ሂደት ውስጥ የሚያሳየው የቦታ ለውጥ ነው።"
+            },
+            {
+                unit: "Unit 7",
+                num: 98,
+                q: "A car driving perfectly straight down a flat, uncurved highway is a demonstration of:",
+                options: ["Curvilinear motion", "Rectilinear (or straight-line) motion", "Rotary motion", "Oscillatory motion"],
+                ans: "B",
+                en: "Rectilinear motion is movement along a straight path.",
+                am: "በቀጥተኛ መንገድ ላይ የሚደረግ የነገሮች እንቅስቃሴ ቀጥተኛ እንቅስቃሴ (Rectilinear motion) ይባላል።"
+            },
+            {
+                unit: "Unit 7",
+                num: 99,
+                q: "The motion of an athlete running along a curved track or a ball thrown horizontally through the air is classified as:",
+                options: ["Rectilinear motion", "Curvilinear motion", "Pure rotary motion", "Rigid structural static"],
+                ans: "B",
+                en: "Curvilinear motion is movement along a curved path.",
+                am: "በተጠማዘዘ ወይም በታጠፈ መስመር ላይ የሚደረግ እንቅስቃሴ ጥማዝማዥ እንቅስቃሴ (Curvilinear motion) ይባላል።"
+            },
+            {
+                unit: "Unit 7",
+                num: 100,
+                q: "The spinning of a ceiling fan or the rotation of Earth around its own internal axis are prime examples of:",
+                options: ["Rotary motion", "Oscillatory motion", "Rectilinear motion", "Curvilinear motion"],
+                ans: "A",
+                en: "Rotary motion is the rotation of an object around a fixed internal axis.",
+                am: "አንድ ነገር በራሱ ዘንግ ዙሪያ የሚያደርገው ሽክርክሪት ሮታሪ እንቅስቃሴ (Rotary motion) ይባላል።"
+            },
+            {
+                unit: "Unit 7",
+                num: 101,
+                q: "A force can be accurately defined in simple mechanical terms as:",
+                options: [
+                    "The total atomic volume of an isolated material.",
+                    "A push or a pull exerted by one body onto another.",
+                    "The speed at which an object undergoes chemical decay.",
+                    "The absolute thermal energy stored inside a substance."
+                ],
+                ans: "B",
+                en: "In classical mechanics, a force is any interaction (a push or a pull) that changes an object's state of motion.",
+                am: "ኃይል (Force) ማለት በአንድ አካል ላይ የሚደረግ ግፊት (Push) ወይም ጉተታ (Pull) ነው።"
+            },
+            {
+                unit: "Unit 7",
+                num: 102,
+                q: "Which of the following represents a direct effect that an applied force can have on a mobile body?",
+                options: [
+                    "It can change the speed of the object.",
+                    "It can change the direction of motion of the object.",
+                    "It can alter the physical shape or dimensions of the object.",
+                    "All of the above are valid effects of force."
+                ],
+                ans: "D",
+                en: "Force can change speed, alter direction, or deform the physical shape of an object.",
+                am: "ኃይል በአንድ ነገር ላይ ፍጥነትን ሊቀይር፣ አቅጣጫን ሊያስቀይር ወይም ቅርፅን ሊያበላሽ ይችላል፤ ስለዚህ ሁሉም መልስ ይሆናሉ።"
+            },
+            {
+                unit: "Unit 7",
+                num: 103,
+                q: "Why does an apple thrown vertically upward slow down, stop, and eventually fall back down to the ground?",
+                options: [
+                    "Due to the magnetic repulsion from the upper atmosphere.",
+                    "Due to the downward pull of Earth's gravitational force (weight).",
+                    "Because its internal energy converts into a vacuum.",
+                    "Because solid objects cannot travel through gaseous air."
+                ],
+                ans: "B",
+                en: "Gravity exerts a downward force, pulling the apple back toward the center of the Earth.",
+                am: "ወደ ላይ የተወረወረ ፖም ፍጥነቱ ቀንሶ የሚቆመውና የሚመለሰው በመሬት የስበት ኃይል (Gravity) አማካኝነት ወደ ታች ስለሚጎተት ነው።"
+            },
+            {
+                unit: "Unit 7",
+                num: 104,
+                q: "Gravity is a force that always pulls objects:",
+                options: [
+                    "Upward toward deep space away from the planet.",
+                    "Horizontally toward the local oceanic shores.",
+                    "Inward toward the absolute center of Earth.",
+                    "In random, unpredictable directions."
+                ],
+                ans: "C",
+                en: "Gravity acts as an attractive force pulling objects directly toward the center of mass of the Earth.",
+                am: "የስበት ኃይል ነገሮችን ሁልጊዜም ወደ መሬት መካከለኛው ማዕከል (Center of Earth) ይስባል።"
+            },
+            {
+                unit: "Unit 7",
+                num: 105,
+                q: "The international standard SI unit used to measure the magnitude of a force is the:",
+                options: ["Kilogram", "Joule", "Newton", "Watt"],
+                ans: "C",
+                en: "The SI unit of force is the Newton (N), named in honor of Sir Isaac Newton.",
+                am: "የኃይል መለኪያ ዓለም አቀፍ አሃድ ኒውተን (Newton) ይባላል።"
+            },
+            {
+                unit: "Unit 7",
+                num: 106,
+                q: "Which specific laboratory instrument is commonly utilized to measure the mechanical magnitude of a force?",
+                options: ["Triple-beam balance", "Spring balance (or force meter)", "Thermometer", "Voltmeter"],
+                ans: "B",
+                en: "A spring balance measures force by utilizing Hooke's Law, stretching a calibrated spring.",
+                am: "የኃይልን መጠን ለመለካት የሚያገለግለው የቤተ-ሙከራ መሣሪያ ስፕሪንግ ባላንስ (Spring balance) ይባላል።"
+            },
+            {
+                unit: "Unit 7",
+                num: 107,
+                q: "Energy is scientifically defined as the:",
+                options: [
+                    "Total structural mass of a chemical system.",
+                    "Capacity or ability to perform work.",
+                    "Rate of physical positional displacement.",
+                    "Total surface dimensions of an object."
+                ],
+                ans: "B",
+                en: "Energy is the fundamental capacity of a system to perform physical work.",
+                am: "ኢነርጂ (Energy) ማለት ሥራ የመሥራት አቅም ወይም ችሎታ ማለት ነው።"
+            },
+            {
+                unit: "Unit 7",
+                num: 108,
+                q: "A rock perched statically on the absolute edge of a high cliff possesses high ____________ energy due to its position.",
+                options: ["Kinetic", "Potential", "Thermal", "Chemical"],
+                ans: "B",
+                en: "Potential energy is stored energy possessed by an object due to its height or physical position relative to a zero point.",
+                am: "ከፍተኛ ገደል ጫፍ ላይ የተቀመጠ ድንጋይ በቦታው ምክንያት ያለው የኢነርጂ ክምችት ስረኝ ኢነርጂ (Potential energy) ይባላል።"
+            },
+            {
+                unit: "Unit 7",
+                num: 109,
+                q: "As a boulder rolls down a mountain, its potential energy decreases because it converts directly into:",
+                options: ["Chemical energy", "Kinetic energy (energy of motion)", "Nuclear energy", "Electrical energy"],
+                ans: "B",
+                en: "As height decreases, gravitational potential energy is converted into kinetic energy (energy of motion).",
+                am: "ድንጋዩ ወደ ታች በሚንከባለልበት ጊዜ ቁመቱ ስለሚቀንስ ስረኝ ኢነርጂው ወደ እንቅስቃሴ ኢነርጂ (Kinetic energy) ይቀየራል።"
+            },
+            {
+                unit: "Unit 7",
+                num: 110,
+                q: "Energy resources that can be replenished naturally over short periods and are not depleted by continuous use are called:",
+                options: ["Non-renewable resources", "Renewable resources", "Fossil fuel assets", "Finite reserves"],
+                ans: "B",
+                en: "Renewable energy resources replenish naturally over human timescales (e.g., solar, wind, hydro).",
+                am: "በአጭር ጊዜ ውስጥ በተፈጥሮ ሊተኩ የሚችሉና ተጠቅመን የማያልቁ የኃይል ምንጮች ታዳሽ የኃይል ምንጮች (Renewable resources) ይባላሉ።"
+            },
+            {
+                unit: "Unit 7",
+                num: 111,
+                q: "Which of the following is an example of a clean, renewable energy resource?",
+                options: ["Coal", "Crude petroleum oil", "Wind energy", "Natural gas"],
+                ans: "C",
+                en: "Wind energy is clean and renewable, unlike fossil fuels (coal, oil, gas) which release pollutants and deplete over time.",
+                am: "የንፋስ ኃይል (Wind energy) ንጹህና ታዳሽ የኃይል ምንጭ ሲሆን የድንጋይ ከሰልና ጋዝ ግን ታዳሽ ያልሆኑ ናቸው።"
+            },
+            {
+                unit: "Unit 7",
+                num: 112,
+                q: "Continuous, unchecked consumption of non-renewable fossil fuels is directly linked to which of the following global environmental crises?",
+                options: [
+                    "Complete halting of the hydrological cycle.",
+                    "Resource depletion and severe environmental degradation (such as global warming).",
+                    "Rapid strengthening of Earth's gravitational pull.",
+                    "Complete eradication of all microscopic bacteria."
+                ],
+                ans: "B",
+                en: "Burning fossil fuels releases carbon dioxide, causing resource depletion and environmental degradation like global warming.",
+                am: "ታዳሽ ያልሆኑ የነዳጅ ዘይቶችን ያለ ገደብ መጠቀም ለአካባቢ መራቆትና ለዓለም ሙቀት መጨመር (Global warming) ዋነኛው መንስኤ ነው።"
+            },
+            {
+                unit: "Unit 7",
+                num: 113,
+                q: "If a student exerts a horizontal force of 50 N to push a heavy classroom desk across a distance of 4 meters along a straight floor, how much mechanical work has been done?",
+                options: ["12.5 Joules", "46 Joules", "200 Joules", "200 Newtons"],
+                ans: "C",
+                en: "Work = Force × Distance. Work = 50 N × 4 m = 200 Joules.",
+                am: "ሥራ (Work) = ኃይል (Force) × ርቀት (Distance) ነው። 50 N × 4 m = 200 Joules ሥራ ተሠርቷል።"
+            },
+            {
+                unit: "Unit 7",
+                num: 114,
+                q: "Which specific type of energy is stored directly within chemical bonds between atoms and is released during processes like wood burning or food digestion?",
+                options: ["Kinetic energy", "Chemical energy", "Geothermal energy", "Sound energy"],
+                ans: "B",
+                en: "Chemical energy is the potential energy stored within molecular bonds, released during chemical reactions.",
+                am: "በአቶሞች ትስስር ውስጥ የሚገኝና እንጨት ሲቃጠል ወይም ምግብ ሲፈጭ የሚለቀቀው የኃይል ዓይነት ኬሚካላዊ ኢነርጂ (Chemical energy) ይባላል።"
+            }
+        ];
+
+        // State variables
+        let currentIdx = 0;
+        let responses = new Array(questionBank.length).fill(null); // stores user selections
+        let studentDetails = { name: "", id: "" };
+        let timerInterval = null;
+        let totalSeconds = 0;
+        let ttsSpeaker = window.speechSynthesis;
+        let activeVoice = null;
+        let speechRate = 1.0;
+
+        // Initialization
+        window.onload = function() {
+            initSpeech();
+            setupEventListeners();
+            loadHistory();
+        };
+
+        // Initialize Speech Synthesis and look for British accent
+        function initSpeech() {
+            if (!ttsSpeaker) return;
+            
+            // Wait for voices to load
+            let voices = ttsSpeaker.getVoices();
+            populateVoiceList(voices);
+            if (ttsSpeaker.onvoiceschanged !== undefined) {
+                ttsSpeaker.onvoiceschanged = () => {
+                    populateVoiceList(ttsSpeaker.getVoices());
+                };
+            }
+        }
+
+        function populateVoiceList(voices) {
+            const selector = document.getElementById('voiceSelector');
+            if (!selector) return;
+            selector.innerHTML = '';
+
+            // Filter for English voices, prioritize en-GB (British)
+            let enVoices = voices.filter(v => v.lang.startsWith('en'));
+            
+            // Try to find a British voice to set as default
+            let defaultVoice = enVoices.find(v => v.lang.includes('GB') || v.name.toLowerCase().includes('british') || v.name.toLowerCase().includes('uk'));
+            if (!defaultVoice && enVoices.length > 0) {
+                defaultVoice = enVoices[0];
+            }
+
+            enVoices.forEach(v => {
+                const opt = document.createElement('option');
+                opt.value = v.name;
+                opt.textContent = `${v.name} (${v.lang})`;
+                if (defaultVoice && v.name === defaultVoice.name) {
+                    opt.selected = true;
+                    activeVoice = v;
+                }
+                selector.appendChild(opt);
+            });
+        }
+
+        function setupEventListeners() {
+            // Student registration form submission
+            document.getElementById('studentRegistrationForm').onsubmit = function(e) {
+                e.preventDefault();
+                studentDetails.name = document.getElementById('studentName').value.trim();
+                studentDetails.id = document.getElementById('studentId').value.trim();
+                
+                // Update badge names
+                document.getElementById('userBadgeName').textContent = studentDetails.name;
+                document.getElementById('userBadgeId').textContent = `ID: ${studentDetails.id}`;
+
+                // Swap views
+                document.getElementById('registrationPanel').classList.add('hidden');
+                document.getElementById('quizPanel').classList.remove('hidden');
+
+                // Start timer
+                startTimer();
+                // Render first question
+                renderQuestion();
+            };
+
+            // Audio settings modal controls
+            document.getElementById('speakerSettingsBtn').onclick = () => {
+                document.getElementById('audioModal').classList.remove('hidden');
+            };
+            document.getElementById('closeAudioModalBtn').onclick = () => {
+                document.getElementById('audioModal').classList.add('hidden');
+            };
+            document.getElementById('voiceSelector').onchange = (e) => {
+                let voices = ttsSpeaker.getVoices();
+                activeVoice = voices.find(v => v.name === e.target.value);
+            };
+            document.getElementById('speechRate').onchange = (e) => {
+                speechRate = parseFloat(e.target.value);
+            };
+            document.getElementById('testAudioBtn').onclick = () => {
+                speakText("Hello! This is your British accent science narrator ready to guide your assessment.");
+            };
+
+            // Navigation Controls
+            document.getElementById('prevBtn').onclick = () => {
+                if (currentIdx > 0) {
+                    currentIdx--;
+                    renderQuestion();
+                }
+            };
+            document.getElementById('skipBtn').onclick = () => {
+                goToNext();
+            };
+            document.getElementById('nextBtn').onclick = () => {
+                goToNext();
+            };
+
+            // Speaker Read trigger
+            document.getElementById('ttsSpeakBtn').onclick = () => {
+                const q = questionBank[currentIdx];
+                let speechText = `${q.q}. Option A: ${q.options[0]}. Option B: ${q.options[1]}. Option C: ${q.options[2]}. Option D: ${q.options[3]}.`;
+                speakText(speechText);
+            };
+
+            // Restart quiz button
+            document.getElementById('restartQuizBtn').onclick = () => {
+                // Reset state
+                currentIdx = 0;
+                responses.fill(null);
+                totalSeconds = 0;
+                document.getElementById('studentName').value = '';
+                document.getElementById('studentId').value = '';
+                
+                // View toggle
+                document.getElementById('dashboardPanel').classList.add('hidden');
+                document.getElementById('registrationPanel').classList.remove('hidden');
+            };
+
+            // Send Email results packet
+            document.getElementById('sendEmailBtn').onclick = () => {
+                sendResultsEmail();
+            };
+        }
+
+        // Play standard speech synthesis
+        function speakText(text) {
+            if (!ttsSpeaker) return;
+            ttsSpeaker.cancel(); // Stop any active speech immediately
+            const utterance = new SpeechSynthesisUtterance(text);
+            if (activeVoice) {
+                utterance.voice = activeVoice;
+            }
+            utterance.rate = speechRate;
+            ttsSpeaker.speak(utterance);
+        }
+
+        // Primary rendering functions
+        function renderQuestion() {
+            const q = questionBank[currentIdx];
+            
+            // Set dynamic text
+            document.getElementById('unitBadge').textContent = q.unit;
+            document.getElementById('currentQuestionNum').textContent = q.num;
+            document.getElementById('questionText').textContent = `${q.num}. ${q.q}`;
+
+            // Calculate progress bar
+            const progPct = ((currentIdx + 1) / questionBank.length) * 100;
+            document.getElementById('progressBar').style.width = `${progPct}%`;
+
+            // Toggle back button state
+            document.getElementById('prevBtn').disabled = currentIdx === 0;
+
+            // Change Next text if we are on the final question
+            const nextBtn = document.getElementById('nextBtn');
+            if (currentIdx === questionBank.length - 1) {
+                nextBtn.innerHTML = `<span>Submit Quiz</span> <i class="fa-solid fa-square-check"></i>`;
+            } else {
+                nextBtn.innerHTML = `<span>Next</span> <i class="fa-solid fa-arrow-right"></i>`;
+            }
+
+            // Load options
+            const optionsContainer = document.getElementById('optionsContainer');
+            optionsContainer.innerHTML = '';
+
+            const optionPrefixes = ["A", "B", "C", "D"];
+            const currentSelected = responses[currentIdx];
+
+            q.options.forEach((optText, i) => {
+                const letter = optionPrefixes[i];
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = `w-full text-left p-4 rounded-xl border transition-all flex items-start space-x-3.5 focus:outline-none `;
+
+                // Default style
+                let borderStyle = "border-slate-200 hover:border-indigo-200 hover:bg-indigo-50/20";
+                let badgeStyle = "bg-slate-100 text-slate-600";
+
+                // If user selected an option
+                if (currentSelected !== null) {
+                    if (letter === q.ans) {
+                        // Correct option styling
+                        borderStyle = "border-emerald-500 bg-emerald-50 text-emerald-900 font-medium";
+                        badgeStyle = "bg-emerald-500 text-white";
+                    } else if (letter === currentSelected) {
+                        // User selected wrong option styling
+                        borderStyle = "border-rose-500 bg-rose-50 text-rose-900 font-medium";
+                        badgeStyle = "bg-rose-500 text-white";
+                    } else {
+                        // Rest of the non-selected options
+                        borderStyle = "border-slate-200 opacity-60";
+                        badgeStyle = "bg-slate-100 text-slate-400";
+                    }
+                }
+
+                btn.className += borderStyle;
+
+                // Option badge (letter)
+                const badge = document.createElement('span');
+                badge.className = `w-7 h-7 rounded-lg flex items-center justify-center font-bold text-sm shrink-0 mt-0.5 ${badgeStyle}`;
+                badge.textContent = letter;
+
+                // Option content text
+                const text = document.createElement('span');
+                text.className = "text-sm sm:text-base leading-snug pt-0.5";
+                text.textContent = optText;
+
+                btn.appendChild(badge);
+                btn.appendChild(text);
+
+                // On click handler
+                btn.onclick = () => {
+                    if (responses[currentIdx] === null) {
+                        selectOption(letter);
+                    }
+                };
+
+                optionsContainer.appendChild(btn);
+            });
+
+            // Display or hide explanation panel based on response
+            const expBox = document.getElementById('explanationBox');
+            if (currentSelected !== null) {
+                expBox.classList.remove('hidden');
+                
+                const isCorrect = currentSelected === q.ans;
+                const feedbackIcon = document.getElementById('feedbackIconWrapper');
+                const feedbackTitle = document.getElementById('feedbackTitle');
+
+                if (isCorrect) {
+                    expBox.className = "p-5 rounded-xl border border-emerald-500/20 bg-emerald-50/40 space-y-3";
+                    feedbackIcon.className = "p-2 rounded-lg text-white shrink-0 mt-0.5 bg-emerald-500";
+                    feedbackIcon.innerHTML = `<i class="fa-solid fa-circle-check text-xl"></i>`;
+                    feedbackTitle.className = "text-sm font-bold text-emerald-800";
+                    feedbackTitle.textContent = "Outstanding! Your answer is correct.";
+                } else {
+                    expBox.className = "p-5 rounded-xl border border-rose-500/20 bg-rose-50/40 space-y-3";
+                    feedbackIcon.className = "p-2 rounded-lg text-white shrink-0 mt-0.5 bg-rose-500";
+                    feedbackIcon.innerHTML = `<i class="fa-solid fa-circle-xmark text-xl"></i>`;
+                    feedbackTitle.className = "text-sm font-bold text-rose-800";
+                    feedbackTitle.textContent = `Incorrect selection. The correct answer was (${q.ans}).`;
+                }
+
+                document.getElementById('explanationEn').textContent = q.en;
+                document.getElementById('explanationAm').textContent = q.am;
+
+                // Optionally read explanations
+                speakText(isCorrect ? "Correct! " + q.en : "Incorrect. " + q.en);
+
+            } else {
+                expBox.classList.add('hidden');
+            }
+        }
+
+        function selectOption(letter) {
+            responses[currentIdx] = letter;
+            renderQuestion();
+        }
+
+        function goToNext() {
+            if (currentIdx < questionBank.length - 1) {
+                currentIdx++;
+                renderQuestion();
+            } else {
+                // Submit Quiz trigger
+                terminateQuiz();
+            }
+        }
+
+        // Active countdown timer
+        function startTimer() {
+            totalSeconds = 0;
+            clearInterval(timerInterval);
+            timerInterval = setInterval(() => {
+                totalSeconds++;
+                const hrs = String(Math.floor(totalSeconds / 3600)).padStart(2, '0');
+                const mins = String(Math.floor((totalSeconds % 3600) / 60)).padStart(2, '0');
+                const secs = String(totalSeconds % 60).padStart(2, '0');
+                document.getElementById('quizTimer').textContent = `${hrs}:${mins}:${secs}`;
+            }, 1000);
+        }
+
+        function stopTimer() {
+            clearInterval(timerInterval);
+        }
+
+        // Finalize grading and swap to summary panel
+        function terminateQuiz() {
+            stopTimer();
+            ttsSpeaker.cancel();
+
+            let correctCount = 0;
+            let skippedCount = 0;
+
+            responses.forEach((resp, i) => {
+                if (resp === null) skippedCount++;
+                else if (resp === questionBank[i].ans) correctCount++;
+            });
+
+            const accuracy = Math.round((correctCount / questionBank.length) * 100);
+            
+            // Format time
+            const mins = String(Math.floor(totalSeconds / 60)).padStart(2, '0');
+            const secs = String(totalSeconds % 60).padStart(2, '0');
+            const formattedTime = `${mins}:${secs}`;
+
+            // Update stats layout
+            document.getElementById('metricScore').textContent = correctCount;
+            document.getElementById('metricAccuracy').textContent = `${accuracy}%`;
+            document.getElementById('metricTime').textContent = formattedTime;
+            document.getElementById('metricSkipped').textContent = skippedCount;
+
+            // Save record
+            saveSubmission(correctCount, accuracy, formattedTime);
+
+            // Toggle panels
+            document.getElementById('quizPanel').classList.add('hidden');
+            document.getElementById('dashboardPanel').classList.remove('hidden');
+        }
+
+        // Write and fetch from local storage records
+        function saveSubmission(score, accuracy, timeTaken) {
+            const entry = {
+                name: studentDetails.name,
+                id: studentDetails.id,
+                score: `${score}/114`,
+                accuracy: `${accuracy}%`,
+                timestamp: new Date().toLocaleString()
+            };
+
+            let logs = JSON.parse(localStorage.getItem('gs_quiz_logs') || '[]');
+            logs.unshift(entry); // Prepend new results
+            localStorage.setItem('gs_quiz_logs', JSON.stringify(logs));
+
+            loadHistory();
+        }
+
+        function loadHistory() {
+            const body = document.getElementById('sessionLogsBody');
+            if (!body) return;
+            body.innerHTML = '';
+
+            const logs = JSON.parse(localStorage.getItem('gs_quiz_logs') || '[]');
+            if (logs.length === 0) {
+                body.innerHTML = `<tr><td colspan="5" class="px-6 py-4 text-center text-slate-400">No submission records logged on this device yet.</td></tr>`;
+                return;
+            }
+
+            logs.forEach(log => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td class="px-6 py-3.5 font-semibold text-slate-800">${escapeHTML(log.name)}</td>
+                    <td class="px-6 py-3.5 font-mono text-xs text-slate-500">${escapeHTML(log.id)}</td>
+                    <td class="px-6 py-3.5 font-bold text-indigo-600">${escapeHTML(log.score)}</td>
+                    <td class="px-6 py-3.5">${escapeHTML(log.accuracy)}</td>
+                    <td class="px-6 py-3.5 text-xs text-slate-400">${escapeHTML(log.timestamp)}</td>
+                `;
+                body.appendChild(tr);
+            });
+        }
+
+        // Secure sanitizer helper
+        function escapeHTML(str) {
+            return str.replace(/[&<>'"]/g, 
+                tag => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[tag] || tag)
+            );
+        }
+
+        // Trigger safe email submission client payload
+        function sendResultsEmail() {
+            const teacherEmail = "mesayferedegn2@gmail.com";
+            const subject = encodeURIComponent(`Grade 7 General Science Quiz Results: ${studentDetails.name} (ID: ${studentDetails.id})`);
+            
+            let correctCount = 0;
+            let skippedCount = 0;
+            let detailedBreakdown = "";
+
+            responses.forEach((resp, i) => {
+                const q = questionBank[i];
+                const status = (resp === q.ans) ? "CORRECT" : (resp === null) ? "SKIPPED/UNANSWERED" : `INCORRECT (Selected: ${resp}, Correct: ${q.ans})`;
+                detailedBreakdown += `Q${q.num}: ${status}\n`;
+                if (resp === q.ans) correctCount++;
+                else if (resp === null) skippedCount++;
+            });
+
+            const accuracy = Math.round((correctCount / questionBank.length) * 100);
+            const totalTime = document.getElementById('metricTime').textContent;
+
+            const bodyContent = `GRADE 7 GENERAL SCIENCE COMPREHENSIVE ASSESSMENT REPORT
+--------------------------------------------------
+STUDENT METRICS:
+- Name: ${studentDetails.name}
+- Student ID: ${studentDetails.id}
+- Submission Date: ${new Date().toLocaleString()}
+
+PERFORMANCE SUMMARY:
+- Final Score: ${correctCount} / 114
+- Accuracy: ${accuracy}%
+- Skipped Questions: ${skippedCount}
+- Total Time Taken: ${totalTime}
+
+DETAILED QUESTION BREAKDOWN:
+${detailedBreakdown}
+--------------------------------------------------
+Report generated automatically by the Grade 7 General Science Interactive Portal.`;
+
+            const mailtoLink = `mailto:${teacherEmail}?subject=${subject}&body=${encodeURIComponent(bodyContent)}`;
+            
+            // Execute fallback redirection for mail delivery
+            window.location.href = mailtoLink;
+        }
+    </script>
+</body>
+</html>
